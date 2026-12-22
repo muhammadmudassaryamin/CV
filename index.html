@@ -4,279 +4,101 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Muhammad Mudassar Yamin - CV</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --primary: #38B2AC;
-            --primary-dark: #2C7A7B;
-            --bg-light: #F7FAFC;
-            --bg-dark: #1A202C;
-            --text-light: #4A5568;
-            --text-dark: #E2E8F0;
-        }
-        [data-theme="dark"] {
-            --bg-light: #1A202C;
-            --text-light: #E2E8F0;
-            --bg-dark: #2D3748;
-            --text-dark: #CBD5E0;
-        }
-        * { box-sizing: border-box; }
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-light);
-            color: var(--text-light);
-            margin: 0;
-            transition: background-color 0.3s, color 0.3s;
-        }
-        .sidebar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 200px;
-            height: 100%;
-            background-color: #2C3E50;
-            color: white;
-            padding: 1.5rem;
-            overflow-y: auto;
-            transform: translateX(0);
-            transition: transform 0.3s ease-in-out;
-            z-index: 1000;
-        }
-        .sidebar.hidden { transform: translateX(-100%); }
-        .sidebar a {
-            color: #CBD5E0;
-            text-decoration: none;
-            display: block;
-            padding: 0.75rem 0;
-            transition: color 0.3s, transform 0.2s;
-            font-size: 0.9rem;
-        }
-        .sidebar a:hover { color: var(--primary); transform: translateX(5px); }
-        .content {
-            margin-left: 220px;
-            padding: 2rem;
-            max-width: 1200px;
-            transition: margin-left 0.3s ease-in-out;
-        }
-        .hamburger {
-            display: none;
-            position: fixed;
-            top: 1rem;
-            left: 1rem;
-            z-index: 1100;
-            cursor: pointer;
-            padding: 0.5rem;
-            background: var(--primary);
-            border-radius: 4px;
-        }
-        .hamburger span {
-            display: block;
-            width: 24px;
-            height: 3px;
-            background: white;
-            margin: 5px 0;
-            transition: all 0.3s ease-in-out;
-        }
-        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
-        .hamburger.active span:nth-child(2) { opacity: 0; }
-        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -7px); }
-        .theme-toggle {
-            position: fixed;
-            top: 1rem;
-            right: 1rem;
-            z-index: 1100;
-            cursor: pointer;
-            padding: 0.5rem;
-            background: var(--primary);
-            border-radius: 50%;
-        }
-        .theme-toggle svg { width: 24px; height: 24px; fill: white; }
-        h1, h2, h3 { font-family: 'Poppins', sans-serif; color: #2D3748; }
-        [data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3 { color: var(--text-dark); }
-        h1 { font-size: clamp(2rem, 5vw, 2.5rem); color: var(--primary); }
-        h2 { font-size: clamp(1.5rem, 4vw, 1.8rem); }
-        h3 { font-size: clamp(1.2rem, 3vw, 1.4rem); }
-        p, li { font-size: clamp(0.9rem, 2.5vw, 1rem); }
-        .section {
-            background: white;
-            padding: clamp(1rem, 3vw, 1.5rem);
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            margin-bottom: 1.5rem;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        [data-theme="dark"] .section {
-            background: var(--bg-dark);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-        }
-        .section:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
-        }
-        a { color: var(--primary); text-decoration: none; transition: color 0.3s; }
-        a:hover { color: var(--primary-dark); text-decoration: underline; }
-        .contact-info p { margin: 0.5rem 0; }
-        .social-links { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
-        .social-links svg { width: 1.25rem; height: 1.25rem; fill: var(--primary); transition: fill 0.3s; vertical-align: middle; }
-        .social-links a { display: inline-flex; align-items: center; gap: 4px; }
-        .social-links a:hover svg { fill: var(--primary-dark); }
-        .profile-pic {
-            border-radius: 50%;
-            object-fit: cover;
-            width: 8rem;
-            height: 8rem;
-            margin-right: 1rem;
-        }
-        .header-inner { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
-        .stat-badges { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
-        .badge {
-            background: var(--primary);
-            color: white;
-            font-size: 0.78rem;
-            padding: 0.25rem 0.65rem;
-            border-radius: 9999px;
-            font-weight: 600;
-        }
-        [data-theme="dark"] .badge { background: var(--primary-dark); }
-        /* Teaching section */
-        .teaching-tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
-        .tab-btn {
-            padding: 0.4rem 1rem;
-            border: 2px solid var(--primary);
-            border-radius: 9999px;
-            background: transparent;
-            color: var(--primary);
-            cursor: pointer;
-            font-size: 0.9rem;
-            font-family: 'Inter', sans-serif;
-            font-weight: 600;
-            transition: all 0.2s;
-        }
-        .tab-btn.active, .tab-btn:hover {
-            background: var(--primary);
-            color: white;
-        }
-        .tab-panel { display: none; }
-        .tab-panel.active { display: block; }
-        .course-card {
-            background: var(--bg-light);
-            border-left: 4px solid var(--primary);
-            padding: 0.75rem 1rem;
-            border-radius: 0 8px 8px 0;
-            margin-bottom: 0.75rem;
-            transition: box-shadow 0.2s;
-        }
-        [data-theme="dark"] .course-card { background: #1A202C; }
-        .course-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
-        .course-code { font-size: 0.75rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; }
-        .course-title { font-weight: 600; margin: 0.1rem 0; font-size: 1rem; }
-        .course-meta { font-size: 0.82rem; color: #888; }
-        .thesis-list { list-style: none; padding: 0; margin: 0; }
-        .thesis-item {
-            border-bottom: 1px solid #E2E8F0;
-            padding: 0.75rem 0;
-        }
-        [data-theme="dark"] .thesis-item { border-color: #4A5568; }
-        .thesis-item:last-child { border-bottom: none; }
-        .thesis-title { font-weight: 600; margin-bottom: 0.2rem; }
-        .thesis-meta { font-size: 0.82rem; color: #888; display: flex; gap: 1rem; flex-wrap: wrap; }
-        .thesis-role {
-            font-size: 0.72rem;
-            padding: 0.15rem 0.5rem;
-            border-radius: 9999px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
-        .role-main { background: #EBF8FF; color: #2B6CB0; }
-        .role-co { background: #E6FFFA; color: #276749; }
-        [data-theme="dark"] .role-main { background: #2B6CB055; color: #90CDF4; }
-        [data-theme="dark"] .role-co { background: #27674955; color: #9AE6B4; }
-        .thesis-loader { text-align: center; padding: 2rem; color: #888; font-size: 0.9rem; }
-        .thesis-loader .spinner {
-            display: inline-block;
-            width: 24px;
-            height: 24px;
-            border: 3px solid #E2E8F0;
-            border-top-color: var(--primary);
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-            margin-bottom: 0.5rem;
-        }
-        @keyframes spin { to { transform: rotate(360deg); } }
-        .nva-link-banner {
-            background: linear-gradient(135deg, #E6FFFA, #EBF8FF);
-            border: 1px solid #B2F5EA;
-            border-radius: 8px;
-            padding: 0.75rem 1rem;
-            margin-bottom: 1rem;
-            font-size: 0.88rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        [data-theme="dark"] .nva-link-banner { background: #1A3535; border-color: #2C7A7B; }
-        /* Publications */
-        .pub-year-group { margin-bottom: 1.5rem; }
-        .pub-year-label {
-            font-weight: 700;
-            font-size: 1rem;
-            color: var(--primary);
-            border-bottom: 2px solid var(--primary);
-            padding-bottom: 0.25rem;
-            margin-bottom: 0.75rem;
-        }
-        .pub-item {
-            padding: 0.6rem 0;
-            border-bottom: 1px solid #E2E8F0;
-            font-size: 0.95rem;
-            line-height: 1.5;
-        }
-        [data-theme="dark"] .pub-item { border-color: #4A5568; }
-        .pub-item:last-child { border-bottom: none; }
-        /* News cards */
-        .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
-        .news-card {
-            background: white;
-            border-radius: 8px;
-            padding: 1rem;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        [data-theme="dark"] .news-card { background: var(--bg-dark); }
-        .news-card:hover { transform: translateY(-5px); box-shadow: 0 6px 12px rgba(0,0,0,0.15); }
-        .news-card iframe { width: 100%; border: 0; border-radius: 8px; height: 16rem; }
-        .news-date { font-size: 0.8rem; color: #888; margin-bottom: 0.4rem; }
-        .news-title { font-size: 1rem; font-weight: 600; color: #4A5568; margin-bottom: 0.5rem; }
-        [data-theme="dark"] .news-title { color: var(--text-dark); }
-        /* Instagram */
-        #instagram-feed {
-            border: 1px solid #E2E8F0;
-            border-radius: 8px;
-            padding: 1rem;
-            min-height: 200px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #EDF2F7;
-        }
-        [data-theme="dark"] #instagram-feed { border-color: #4A5568; background: #2D3748; }
-        .list-disc { list-style-type: disc; padding-left: 1.25rem; }
-        /* Responsive */
-        @media (max-width: 1024px) {
-            .sidebar { width: 180px; }
-            .content { margin-left: 200px; padding: 1.5rem; }
-            .profile-pic { width: 6rem; height: 6rem; }
-        }
-        @media (max-width: 768px) {
-            .sidebar { width: 100%; transform: translateX(-100%); }
-            .sidebar.active { transform: translateX(0); }
-            .content { margin-left: 0; padding: 1rem; }
-            .hamburger { display: block; }
-            .profile-pic { width: 5rem; height: 5rem; }
-            .news-grid { grid-template-columns: 1fr; }
-        }
-    </style>
+:root{--paper:#E9E8E3;--surface:#F5F4F0;--ink:#1C1C1A;--muted:#5D5C57;--line:#BFBDB5;--accent:#E8601C;--bg-light:var(--surface);color-scheme:light}
+[data-theme="dark"]{--paper:#181817;--surface:#232321;--ink:#ECEBE6;--muted:#A9A7A0;--line:#44433F;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.6 'Inter',Helvetica,Arial,sans-serif}
+h1,h2,h3{font-weight:500;line-height:1.15;letter-spacing:-.02em}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#progress{position:fixed;top:0;left:0;width:100%;height:3px;background:var(--accent);transform-origin:0 0;transform:scaleX(0);z-index:1200}
+.sidebar{position:sticky;top:0;z-index:1000;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;padding:1rem 4.5rem 1rem max(1.25rem,calc((100% - 1080px)/2));background:var(--paper);border-bottom:1px solid var(--line)}
+.sidebar h3{display:none}
+.sidebar a{font-size:.8rem;text-decoration:none}
+.sidebar a::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--line);margin-right:.4rem;vertical-align:middle}
+.sidebar a.current::before,.sidebar a:hover::before{background:var(--accent)}
+.content{max-width:1120px;margin:auto;padding:1.25rem}
+.theme-toggle,.hamburger{position:fixed;top:.6rem;z-index:1100;width:2.4rem;height:2.4rem;border-radius:50%;cursor:pointer;background:var(--ink)}
+.theme-toggle{right:1rem;padding:.6rem}
+.theme-toggle svg{width:100%;height:100%;fill:var(--paper)}
+.hamburger{display:none;left:1rem;padding:.7rem .6rem}
+.hamburger span{display:block;height:2px;margin-bottom:3px;background:var(--paper);transition:transform .2s}
+.hamburger.active span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+header.section{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:2rem 3rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(1.5rem,4vw,3rem);margin-bottom:3rem}
+h1{font-size:clamp(2.4rem,5.5vw,4rem);margin:1.25rem 0 1rem}
+.profile-pic{width:6rem;height:6rem;border-radius:50%;object-fit:cover;filter:grayscale(1);transition:filter .3s}
+.profile-pic:hover{filter:none}
+.contact-info p{margin:.2rem 0}
+.social-links,.stat-badges{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-top:1rem}
+.social-links a{display:inline-flex;align-items:center;gap:.4rem}
+.social-links svg{width:1.1rem;height:1.1rem;fill:currentColor}
+.stat-badges{gap:0;margin-top:1.75rem;border-top:1px solid var(--line)}
+.badge{font-size:.8rem;padding:.6rem 1rem .1rem 0;margin-right:1rem}
+.dial{text-align:center}
+.dial canvas{width:100%;max-width:300px;aspect-ratio:1;cursor:pointer}
+.graph-hint{font-size:.8rem;color:var(--muted);margin:.5rem 0 0}
+.copy,.tab-btn{font:500 .8rem 'Inter',sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:.35rem 1rem;cursor:pointer;box-shadow:0 2px 0 var(--line)}
+.copy{margin-left:.6rem}
+.copy:active,.tab-btn:active{transform:translateY(2px);box-shadow:none}
+.tab-btn.active{background:var(--accent);border-color:var(--accent);color:#1C1C1A;box-shadow:none}
+.teaching-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.tab-panel{display:none}.tab-panel.active{display:block}
+section.section{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);column-gap:3rem;align-content:start;padding:3rem 0;border-top:1px solid var(--ink);scroll-margin-top:4.5rem}
+section.section>*{grid-column:2}
+section.section>h2{grid-column:1;grid-row:1/span 20;align-self:start;position:sticky;top:5rem;margin:0;font-size:1.35rem}
+section.section>:nth-child(2){margin-top:0}
+h3{font-size:1.15rem;margin:1.5rem 0 .25rem}
+h2+h3{margin-top:0}
+.list-disc{padding-left:1.1rem}
+li{margin-bottom:.4rem}
+li::marker{color:var(--accent)}
+.course-card,.pub-item,.thesis-item{padding:.9rem .75rem;border-bottom:1px solid var(--line);transition:background .2s}
+.course-card:hover,.pub-item:hover,.thesis-item:hover{background:var(--surface)}
+.course-code,.course-meta,.thesis-meta,.news-date,.thesis-loader{font-size:.82rem;color:var(--muted)}
+.course-title,.thesis-title,.news-title{font-weight:500}
+.thesis-list{list-style:none;padding:0}
+.thesis-meta{display:flex;flex-wrap:wrap;gap:1rem}
+.nva-link-banner{font-size:.9rem;padding:.75rem;border:1px solid var(--line);border-radius:8px}
+.pub-tools{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-bottom:1.5rem}
+.pub-tools input{flex:1 1 14rem;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.6rem 1rem}
+.pub-year-group{margin-bottom:2rem}
+.pub-year-label{font-size:1.5rem;border-bottom:1px solid var(--ink);padding-bottom:.4rem}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:1rem}
+.news-card,#instagram-feed{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem}
+.news-card iframe{width:100%;height:14rem;border:0}
+#instagram-feed{min-height:200px}
+@media(max-width:768px){
+.hamburger{display:block}
+.sidebar{position:fixed;inset:0;flex-direction:column;flex-wrap:nowrap;overflow-y:auto;padding:4.5rem 1.5rem 2rem;transform:translateX(-100%);visibility:hidden;transition:.25s}
+.sidebar.active{transform:none;visibility:visible}
+.sidebar a{font-size:1.3rem}
+.content{padding:4rem 1rem 1rem}
+header.section{grid-template-columns:1fr}
+section.section{display:block;padding:2rem 0;scroll-margin-top:3.5rem}
+section.section>h2{position:static;margin-bottom:1rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Nordic layer: snow, fjord, pine and birch */
+:root{--paper:#EDF0EF;--surface:#FAFAF7;--ink:#1F2B31;--muted:#55656C;--line:#C8D0CE;--birch:#D9CBB3;--pine:#2F6B57;--fjord:#4A6B82}
+[data-theme="dark"]{--paper:#131B20;--surface:#1C272E;--ink:#E8EEEC;--muted:#9FB0B5;--line:#35464E;--birch:#5B5143;--pine:#7CC0A6;--fjord:#8FB3CC}
+header.section{position:relative;border-radius:24px;padding-bottom:6rem}
+header.section::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4.5rem;background:var(--fjord);opacity:.22;border-radius:0 0 24px 24px;clip-path:polygon(0 70%,12% 25%,22% 60%,38% 5%,52% 65%,66% 30%,78% 70%,90% 20%,100% 55%,100% 100%,0 100%)}
+.news-card{border-radius:18px;border-top:4px solid var(--birch);transition:transform .2s}.news-card:hover{transform:translateY(-3px)}
+.defs{border:0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}.defs legend{font-weight:500;margin-bottom:.5rem}
+.defs label{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:.4rem 1rem;cursor:pointer}.defs label:has(:checked){border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}
+.defs input{accent-color:var(--pine)}
+.topo{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.75rem}
+.topo li{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:1.5rem .75rem;text-align:center;transition:.3s}
+.topo li.owned{border-color:var(--accent);background:#e8601c33}.topo li.held{border-color:var(--pine);background:#2f6b5733}
+.topo li.owned::after,.topo li.held::after{display:block;font-size:.75rem;content:"Compromised"}.topo li.held::after{content:"Defended"}
+.log{list-style:none;padding:0;font-size:.9rem;color:var(--muted)}#run:disabled{opacity:.5}
+</style>
 </head>
 <body>
     <div class="hamburger" onclick="toggleSidebar()" aria-label="Toggle navigation menu">
@@ -289,6 +111,7 @@
     <div class="sidebar" role="navigation" aria-label="Main navigation">
         <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:1rem;color:white;">Navigation</h3>
         <a href="#summary">Professional Summary</a>
+        <a href="#range">Cyber Range</a>
         <a href="#experience">Work Experience</a>
         <a href="#education">Education</a>
         <a href="#certifications">Certifications</a>
@@ -331,7 +154,7 @@
                     </div>
                     <div class="stat-badges">
                         <span class="badge">70+ Publications</span>
-                        <span class="badge">1900+ Citations</span>
+                        <span class="badge">2,300+ Citations</span>
                         <span class="badge">DEF CON Speaker</span>
                         <span class="badge">Black Hat Speaker</span>
                         <span class="badge">INTERPOL Medal</span>
@@ -343,17 +166,26 @@
         <!-- SUMMARY -->
         <section class="section" id="summary">
             <h2>Professional Summary</h2>
-            <p>Dr. Muhammad Mudassar Yamin is an Associate Professor at the Department of Information Security and Communication Technology, Norwegian University of Science and Technology (NTNU), and a member of the System Security Research Group. His research focuses on system security, penetration testing, security assessment, cyber ranges, and intrusion detection. He has authored over 70 peer-reviewed research articles and presented his work at prominent conferences including DEF CON, Black Hat, SafeComp, and DefCamp. His contributions have been recognized by over 50 Fortune 500 companies and he holds a Ph.D. in Cyber Security from NTNU.</p>
+            <p>Dr. Muhammad Mudassar Yamin is an Associate Professor at the Department of Information Security and Communication Technology, Norwegian University of Science and Technology (NTNU), and a member of the System Security Research Group. His research focuses on system security, penetration testing, security assessment, cyber ranges, and intrusion detection. He has authored over 70 research publications and presented his work at prominent conferences including DEF CON (32 and 33), Black Hat, SafeComp, and DefCamp. His contributions have been recognized by over 50 Fortune 500 companies and he holds a Ph.D. in Cyber Security from NTNU.</p>
         </section>
 
-        <!-- EXPERIENCE -->
+        <section class="section" id="range">
+<h2>Try the cyber range</h2>
+<p>A small tabletop version of a range exercise. Choose the blue team’s defences, then launch the red team and watch how far it gets.</p>
+<fieldset class="defs"><legend>Blue team defences</legend>
+<label><input type="checkbox" value="0"> Phishing training</label><label><input type="checkbox" value="1"> Patch web server</label><label><input type="checkbox" value="2"> Network segmentation</label><label><input type="checkbox" value="3"> Monitoring and response</label></fieldset>
+<ol class="topo"><li>Staff inbox</li><li>Web server</li><li>Internal network</li><li>Database</li></ol>
+<div><button class="copy" id="run">Launch attack</button> <button class="copy" id="reset">Reset</button></div>
+<ul class="log" aria-live="polite"></ul>
+</section>
+<!-- EXPERIENCE -->
         <section class="section" id="experience">
             <h2>Work Experience</h2>
             <h3>Associate Professor</h3>
             <p>Department of Information Security and Communication Technology, NTNU · 2023 – Present</p>
             <ul class="list-disc">
                 <li>Conduct research in system security, penetration testing, security assessment, and intrusion detection</li>
-                <li>Teach courses in cybersecurity (Ethical Hacking, Master's Thesis supervision)</li>
+                <li>Teach courses in ethical hacking and secure infrastructure, and supervise master's theses</li>
                 <li>Supervise master's and PhD students</li>
                 <li>Active participant in the Norwegian Cyber Range (NCR) project</li>
             </ul>
@@ -396,6 +228,7 @@
                 <li>CPTE (Certified Penetration Testing Engineer)</li>
                 <li>CISSO (Certified Information Systems Security Officer)</li>
                 <li>CBP (Certified Blockchain Professional)</li>
+                <li>Cisco Certified CyberOps Associate (2018–2021, expired)</li>
             </ul>
         </section>
 
@@ -424,6 +257,16 @@
 
             <!-- Courses Tab -->
             <div class="tab-panel active" id="tab-courses">
+                <div class="course-card">
+                    <div class="course-code">DCSG1005</div>
+                    <div class="course-title">Infrastructure: Secure Core Services</div>
+                    <div class="course-meta">NTNU · Bachelor level · <a href="https://www.ntnu.edu/studies/courses/DCSG1005" target="_blank" rel="noopener">Course page ↗</a></div>
+                </div>
+                <div class="course-card">
+                    <div class="course-code">MIS4900</div>
+                    <div class="course-title">Master's Thesis, Information Security</div>
+                    <div class="course-meta">NTNU · Master level · <a href="https://www.ntnu.edu/studies/courses/MIS4900" target="_blank" rel="noopener">Course page ↗</a></div>
+                </div>
                 <div class="course-card">
                     <div class="course-code">IIK3100</div>
                     <div class="course-title">Ethical Hacking and Penetration Testing</div>
@@ -466,12 +309,17 @@
 
             <div class="pub-year-group">
                 <div class="pub-year-label">2026</div>
-                <div class="pub-item">Karlsen, S. S.; Yamin, M. M.; Hashmi, E.; Katt, B.; Ullah, M. (2026). <a href="https://doi.org/10.1016/j.jisa.2025.104351" target="_blank" rel="noopener">Securing large language models: A quantitative assurance framework approach.</a> <em>Journal of Information Security and Applications.</em></div>
+                <div class="pub-item">Yamin, M. M.; Katt, B. (2026). <a href="https://doi.org/10.1016/j.nexres.2026.102500" target="_blank" rel="noopener">A cyber security exercise scenario description language for the open cyber range.</a> <em>Next Research, 13, 102500.</em></div>
+                <div class="pub-item">Lal, C.; Yamin, M. M.; Spathoulas, G. (2026). <a href="https://doi.org/10.1007/s10207-026-01226-0" target="_blank" rel="noopener">Navigating cyber range federations: an exploration of current landscape, obstacles, and prospects.</a> <em>International Journal of Information Security.</em></div>
+                <div class="pub-item">Lundli, S.; Hashmi, E.; Yamin, M. M.; Katt, B. (2026). <a href="https://ieeexplore.ieee.org/document/11623199" target="_blank" rel="noopener">A Design Science Approach to Bridging Operational Cyber Detection and Strategic Crisis Management.</a> <em>IEEE Access.</em></div>
+                <div class="pub-item">Katper, S. H.; Hashmi, E.; Mujtaba, G.; Yamin, M. M.; Mughal, M. H.; Ullah, M. (2026). <a href="https://hdl.handle.net/11250/5505597" target="_blank" rel="noopener">SELFIE-Net: Self-supervised Learning and Feature-Intensified Emotion Network for Facial Emotion Recognition.</a> <em>IEEE Transactions on Cognitive and Developmental Systems.</em></div>
+                                <div class="pub-item">Karlsen, S. S.; Yamin, M. M.; Hashmi, E.; Katt, B.; Ullah, M. (2026). <a href="https://doi.org/10.1016/j.jisa.2025.104351" target="_blank" rel="noopener">Securing large language models: A quantitative assurance framework approach.</a> <em>Journal of Information Security and Applications.</em></div>
             </div>
 
             <div class="pub-year-group">
                 <div class="pub-year-label">2025</div>
-                <div class="pub-item">Palumickas, M.; Yamin, M. M.; Katt, B.; Lal, C. (2025). <a href="https://doi.org/10.1007/s10207-025-01179-w" target="_blank" rel="noopener">Evaluating ASCERT: generative AI for cyber-range scenario generation.</a> <em>International Journal of Information Security.</em></div>
+                <div class="pub-item">Yamin, M. M.; Yamin, S.; Ullah, M. (2025). <a href="https://doi.org/10.1109/EUVIP66349.2025.11238828" target="_blank" rel="noopener">Vision Language Models for Understanding OSINT Images.</a> <em>European Workshop on Visual Information Processing.</em></div>
+                                <div class="pub-item">Palumickas, M.; Yamin, M. M.; Katt, B.; Lal, C. (2025). <a href="https://doi.org/10.1007/s10207-025-01179-w" target="_blank" rel="noopener">Evaluating ASCERT: generative AI for cyber-range scenario generation.</a> <em>International Journal of Information Security.</em></div>
                 <div class="pub-item">Sadlek, L.; Yamin, M. M.; Čeleda, P.; Katt, B. (2025). <a href="https://doi.org/10.1016/j.jisa.2024.103956" target="_blank" rel="noopener">Severity-based triage of cybersecurity incidents using kill chain attack graphs.</a> <em>Journal of Information Security and Applications.</em></div>
             </div>
 
@@ -503,11 +351,21 @@
         <section class="section" id="lectures">
             <h2>Lectures and Presentations</h2>
             <ul class="list-disc">
+                <li><a href="https://github.com/muhammadmudassaryamin/CV/blob/main/lectures/PCC-2026%20Day%202%20Mudassar.pdf" target="_blank" rel="noopener">Offensive Cyber Security Operations with AI</a> · PCC 2026, November 2026</li>
+                <li><a href="https://github.com/muhammadmudassaryamin/CV/blob/main/lectures/PCC-2026%20Day%201%20Mudassar.pdf" target="_blank" rel="noopener">Beyond Human Hackers: Playing the Orchestra, Not the Instrument</a> · PCC 2026, November 2026</li>
+                <li><a href="https://icomet.iba-suk.edu.pk/index.html" target="_blank" rel="noopener">From Publications to Production: ScienceOps in a Cyber Range</a> · Invited talk, iCoMET 2026</li>
+                <li><a href="https://github.com/muhammadmudassaryamin/CV/blob/main/lectures/Defcon%2033.pdf" target="_blank" rel="noopener">DEF CON 33: What Europeans are doing right about cybersecurity? Lessons from ENISA and the US National Cybersecurity Strategy</a> · Las Vegas, 2025</li>
+                <li><a href="https://github.com/muhammadmudassaryamin/CV/blob/main/lectures/SecAssure2024.pdf" target="_blank" rel="noopener">AI-Assisted Assurance Profile Creation for System Security Assurance</a> · SecAssure at ESORICS, Bydgoszcz, 2024</li>
                 <li><a href="https://github.com/muhammadmudassaryamin/CV/blob/main/lectures/defcon32.pdf" target="_blank" rel="noopener">DEF CON 32 (RTV) – Combining Uncensored and Censored LLMs for Ransomware Generation</a> · Las Vegas, 2024</li>
                 <li><a href="https://github.com/muhammadmudassaryamin/CV/blob/main/lectures/NCR-MY.pdf" target="_blank" rel="noopener">Norwegian Cyber Range 2023 Status</a></li>
+                <li><a href="https://github.com/muhammadmudassaryamin/CV/blob/main/lectures/Mudassar-Defcamp-2019.pdf" target="_blank" rel="noopener">DefCamp 2019: Detecting Windows Based Exploit Chains by Means of Event Correlation and Process Monitoring</a> · Bucharest, 2019</li>
                 <li><a href="https://www.slideshare.net/DefCamp/implementation-of-information-security-techniques-on-modern-android-based-kiosk-atmremittance-machines" target="_blank" rel="noopener">DefCamp 2018 – Implementation of information security techniques on modern android based Kiosk ATM/remittance machines</a></li>
                 <li><a href="https://github.com/muhammadmudassaryamin/CV/blob/main/lectures/Mudassar-slides.pdf" target="_blank" rel="noopener">Interpol Thinkathon 2018 – Smart city policing concept</a></li>
-            </ul>
+            <li><a href="https://def.camp/wp-content/uploads/dc2023/Muhammad%20Mudassar%20Yamin.pdf" target="_blank" rel="noopener">DefCamp 2023: Weaponized AI for cyber attacks (slides)</a></li>
+<li><a href="https://def.camp/speaker/muhammad-mudassar-yamin-3/" target="_blank" rel="noopener">DefCamp: Cyber range in a nutshell</a></li>
+<li><a href="https://def.camp/archives/" target="_blank" rel="noopener">DefCamp archive: talk videos and slides</a></li>
+<li><a href="https://hdl.handle.net/11250/3736700" target="_blank" rel="noopener">DEF CON 32: research archive record</a></li>
+</ul>
         </section>
 
         <!-- AWARDS -->
@@ -516,7 +374,7 @@
             <ul class="list-disc">
                 <li><strong>Innovation Medal</strong>, INTERPOL – for developing smart city policing concepts</li>
                 <li><strong>Academic Excellence Award</strong>, Barani Institute of Information Technology</li>
-                <li><strong>Outstanding Reviewer Award</strong>, European Workshop on Visual Information Processing (EUVIP 2026)</li>
+                <li><strong>Outstanding Reviewer Award</strong>, European Workshop on Visual Information Processing (EUVIP 2025)</li>
                 <li><strong>Appreciation Letter</strong>, French Military – for contributions to cybersecurity</li>
                 <li><strong>Appreciation Letter</strong>, Pakistan Counter Terrorism Department – for contributions to cybersecurity</li>
                 <li><strong>Recognized</strong> by over 50 Fortune 500 companies for cybersecurity contributions</li>
@@ -531,44 +389,18 @@
 
         <!-- NEWS -->
         <section class="section" id="news">
-            <h2>News</h2>
+            <h2>News and interviews</h2>
             <div class="news-grid">
-                <div class="news-card">
-                    <div class="news-date">November 2024</div>
-                    <a href="https://gemini.no/2024/11/hacking-kan-bli-avgjorende-for-nasjonal-sikkerhet/" target="_blank" rel="noopener">
-                        <div class="news-title">Hacking could become crucial to national security</div>
-                    </a>
-                    <iframe src="https://gemini.no/2024/11/hacking-kan-bli-avgjorende-for-nasjonal-sikkerhet/" sandbox="allow-scripts allow-same-origin" loading="lazy" aria-label="Preview"></iframe>
-                </div>
-                <div class="news-card">
-                    <div class="news-date">September 2024</div>
-                    <a href="https://www.dn.no/innlegg/ki/falske-nyheter/desinformasjon/kunstig-intelligens-jakter-pa-desinformasjon/2-1-1704801" target="_blank" rel="noopener">
-                        <div class="news-title">Artificial intelligence hunts down disinformation</div>
-                    </a>
-                    <iframe src="https://www.dn.no/innlegg/ki/falske-nyheter/desinformasjon/kunstig-intelligens-jakter-pa-desinformasjon/2-1-1704801" sandbox="allow-scripts allow-same-origin" loading="lazy" aria-label="Preview"></iframe>
-                </div>
-                <div class="news-card">
-                    <div class="news-date">October 2023</div>
-                    <a href="https://www.digi.no/artikler/den-ma-tidlig-krokes-som-god-datasnok-skal-bli/537490" target="_blank" rel="noopener">
-                        <div class="news-title">To become a hacker you should start at an early age</div>
-                    </a>
-                    <iframe src="https://www.digi.no/artikler/den-ma-tidlig-krokes-som-god-datasnok-skal-bli/537490" sandbox="allow-scripts allow-same-origin" loading="lazy" aria-label="Preview"></iframe>
-                </div>
-                <div class="news-card">
-                    <div class="news-date">March 2023</div>
-                    <a href="https://gemini.no/2023/03/nar-huset-ditt-sladrer-pa-deg/" target="_blank" rel="noopener">
-                        <div class="news-title">When your house gossips about you</div>
-                    </a>
-                    <iframe src="https://gemini.no/2023/03/nar-huset-ditt-sladrer-pa-deg/" sandbox="allow-scripts allow-same-origin" loading="lazy" aria-label="Preview"></iframe>
-                </div>
-                <div class="news-card">
-                    <div class="news-date">October 2018</div>
-                    <a href="https://www.politiforum.no/cyberkriminalitet-interpol-jens-petter-sandvik/norsk-forskning-pa-framtidens-politi-til-topps-i-interpol/148614" target="_blank" rel="noopener">
-                        <div class="news-title">Norwegian research on the police of the future reaches the top of Interpol</div>
-                    </a>
-                    <iframe src="https://www.politiforum.no/cyberkriminalitet-interpol-jens-petter-sandvik/norsk-forskning-pa-framtidens-politi-til-topps-i-interpol/148614" sandbox="allow-scripts allow-same-origin" loading="lazy" aria-label="Preview"></iframe>
-                </div>
-            </div>
+<article class="news-card"><div class="news-date">October 2026 · Schloss Dagstuhl</div><div class="news-title"><a href="https://www.dagstuhl.de/seminars/seminar-calendar/seminar-details/26422" target="_blank" rel="noopener">Dagstuhl Seminar 26422: cyber security experimentation beyond exercises and cyber ranges (participant)</a></div></article>
+<article class="news-card"><div class="news-date">2024 · Digi.no</div><div class="news-title"><a href="https://www.digi.no/artikler/debatt-hacking-kan-bli-avgjorende-for-nasjonal-sikkerhet/553227" target="_blank" rel="noopener">Opinion: hacking can become crucial to national security</a></div></article>
+<article class="news-card"><div class="news-date">November 2024 · Gemini</div><div class="news-title"><a href="https://gemini.no/2024/11/hacking-kan-bli-avgjorende-for-nasjonal-sikkerhet/" target="_blank" rel="noopener">Hacking could become crucial to national security</a></div></article>
+<article class="news-card"><div class="news-date">September 2024 · DN</div><div class="news-title"><a href="https://www.dn.no/innlegg/ki/falske-nyheter/desinformasjon/kunstig-intelligens-jakter-pa-desinformasjon/2-1-1704801" target="_blank" rel="noopener">Artificial intelligence hunts down disinformation</a></div></article>
+<article class="news-card"><div class="news-date">October 2023 · Digi.no</div><div class="news-title"><a href="https://www.digi.no/artikler/den-ma-tidlig-krokes-som-god-datasnok-skal-bli/537490" target="_blank" rel="noopener">To become a hacker you should start at an early age</a></div></article>
+<article class="news-card"><div class="news-date">September 2023 · Norwegian SciTech News</div><div class="news-title"><a href="https://norwegianscitechnews.com/2023/09/practice-makes-the-hacker/" target="_blank" rel="noopener">Practice makes the hacker</a></div></article>
+<article class="news-card"><div class="news-date">March 2023 · Gemini</div><div class="news-title"><a href="https://gemini.no/2023/03/nar-huset-ditt-sladrer-pa-deg/" target="_blank" rel="noopener">When your house gossips about you</a></div></article>
+<article class="news-card"><div class="news-date">October 2018 · Politiforum</div><div class="news-title"><a href="https://www.politiforum.no/cyberkriminalitet-interpol-jens-petter-sandvik/norsk-forskning-pa-framtidens-politi-til-topps-i-interpol/148614" target="_blank" rel="noopener">Norwegian research on the police of the future reaches the top of Interpol</a></div></article>
+<article class="news-card"><div class="news-date">2018 · DefCamp</div><div class="news-title"><a href="https://def.camp/muhammad-mudassar-yamin-defcamp-2018/" target="_blank" rel="noopener">Interview: why most ATM attacks still use physical vectors</a></div></article>
+</div>
         </section>
 
         <!-- HOBBIES -->
@@ -679,9 +511,7 @@
                     <ul class="thesis-list">
     <li class="thesis-item">
         <div class="thesis-title">
-            <a href="#" target="_blank" rel="noopener">
-                UI0T-FMT: Universal format for collection and aggregation of data from smart devices
-            </a>
+            UIOT-FMT: Universal format for collection and aggregation of data from smart devices
         </div>
         <div class="thesis-meta">
             <span>👤 Mats Didriksen Seljeseth</span>
@@ -692,9 +522,7 @@
 
     <li class="thesis-item">
         <div class="thesis-title">
-            <a href="#" target="_blank" rel="noopener">
-                Hybrid IoT Cyber Range
-            </a>
+            Hybrid IoT Cyber Range
         </div>
         <div class="thesis-meta">
             <span>👤 Karl Edward Balto</span>
@@ -712,28 +540,24 @@
         <div class="thesis-meta">
             <span>👤 Christian Simoes Isnes</span>
             <span>📅 2023</span>
-            <span class="thesis-role role-co">Supervisor</span>
+            <span class="thesis-role role-main">Supervisor</span>
         </div>
     </li>
 
     <li class="thesis-item">
         <div class="thesis-title">
-            <a href="#" target="_blank" rel="noopener">
-                Cyber Crisis Chess Board for Strategic and Tactical Level of Organizations
-            </a>
+            Cyber Crisis Chess Board for Strategic and Tactical Level of Organizations
         </div>
         <div class="thesis-meta">
             <span>👤 Sivert Lundli</span>
             <span>📅 2023</span>
-            <span class="thesis-role role-co">Supervisor</span>
+            <span class="thesis-role role-main">Supervisor</span>
         </div>
     </li>
 
     <li class="thesis-item">
         <div class="thesis-title">
-            <a href="#" target="_blank" rel="noopener">
-                Multi-site Federation For Cyber Range
-            </a>
+            Multi-site Federation For Cyber Range
         </div>
         <div class="thesis-meta">
             <span>👤 Simranjeet Dua</span>
@@ -744,22 +568,18 @@
 
     <li class="thesis-item">
         <div class="thesis-title">
-            <a href="#" target="_blank" rel="noopener">
-                ChatRange: Designing Cyber Security Exercise Scenarios using Autonomous AI Agents and Artificial Intelligence
-            </a>
+            ChatRange: Designing Cyber Security Exercise Scenarios using Autonomous AI Agents and Artificial Intelligence
         </div>
         <div class="thesis-meta">
             <span>👤 Stian Madsen Storebo</span>
             <span>📅 2024</span>
-            <span class="thesis-role role-co">Supervisor</span>
+            <span class="thesis-role role-main">Supervisor</span>
         </div>
     </li>
 
     <li class="thesis-item">
         <div class="thesis-title">
-            <a href="#" target="_blank" rel="noopener">
-                A Quantitative Security Assurance Framework for Large Language Model Applications
-            </a>
+            A Quantitative Security Assurance Framework for Large Language Model Applications
         </div>
         <div class="thesis-meta">
             <span>👤 Sander Stamnes Karlsen</span>
@@ -770,45 +590,39 @@
 
     <li class="thesis-item">
         <div class="thesis-title">
-            <a href="#" target="_blank" rel="noopener">
-                Sentinel Droid: A Machine Learning model to classify Android Malware, and possible LLM use cases
-            </a>
+            Sentinel Droid: A Machine Learning model to classify Android Malware, and possible LLM use cases
         </div>
         <div class="thesis-meta">
             <span>👤 Ranvir Singh</span>
             <span>📅 2024</span>
-            <span class="thesis-role role-co">Supervisor</span>
+            <span class="thesis-role role-main">Supervisor</span>
         </div>
     </li>
 
     <li class="thesis-item">
         <div class="thesis-title">
-            <a href="#" target="_blank" rel="noopener">
-                Simulating Real-World Cyber Attacks with Generative AI: Assessing ASCERT's Scenario Generation
-            </a>
+            Simulating Real-World Cyber Attacks with Generative AI: Assessing ASCERT's Scenario Generation
         </div>
         <div class="thesis-meta">
             <span>👤 Martynas Palumickas</span>
             <span>📅 2025</span>
-            <span class="thesis-role role-co">Supervisor</span>
+            <span class="thesis-role role-main">Supervisor</span>
         </div>
     </li>
 
     <li class="thesis-item">
         <div class="thesis-title">
-            <a href="#" target="_blank" rel="noopener">
-                Automating Cybersecurity Training: A Study on Local LLM-Driven Scenario Generation
-            </a>
+            Automating Cybersecurity Training: A Study on Local LLM-Driven Scenario Generation
         </div>
         <div class="thesis-meta">
             <span>👤 Martin Plesner Home</span>
             <span>📅 2025</span>
-            <span class="thesis-role role-co">Supervisor</span>
+            <span class="thesis-role role-main">Supervisor</span>
         </div>
     </li>
                     </ul>
                     <p style="font-size:0.82rem;color:#888;margin-top:0.75rem;">
-                        For the full list, visit your
+                        For the full list, visit the
                         <a href="https://nva.sikt.no/filter?query=Muhammad+Mudassar+Yamin&publisher=D61B0D47-C78A-48DC-8537-3AD87DEF4D5B&topLevelOrganization=194.0.0.0&results=50&category=DegreeMaster&from=0" target="_blank" rel="noopener">NVA profile ↗</a>
                     </p>
                 </div>`;
@@ -862,7 +676,7 @@
 
         /* ── Init ── */
         document.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('theme') || 'light';
+            const savedTheme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
             document.body.setAttribute('data-theme', savedTheme);
             if (window.innerWidth <= 768) document.querySelector('.sidebar').classList.add('hidden');
         });
@@ -874,5 +688,81 @@
             }
         });
     </script>
+
+<div id="progress"></div>
+<script>
+(()=>{
+const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)];
+const make=(t,p)=>Object.assign(document.createElement(t),p);
+
+/* scroll progress and current section */
+const links=$$('.sidebar a');
+const spy=()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  $('#progress').style.transform=`scaleX(${max?scrollY/max:0})`;
+  let cur;links.forEach(a=>{const t=$(a.getAttribute('href'));if(t&&t.getBoundingClientRect().top<160)cur=a});
+  links.forEach(a=>a.classList.toggle('current',a===cur));
+};
+addEventListener('scroll',spy,{passive:true});spy();
+
+/* publication search */
+const groups=$$('.pub-year-group'),tools=make('div',{className:'pub-tools'});
+const box=make('input',{type:'search',placeholder:'Search publications, e.g. LLM or cyber range'});
+box.setAttribute('aria-label','Search publications');
+const count=make('span',{className:'course-meta'});count.setAttribute('aria-live','polite');
+box.oninput=()=>{
+  const q=box.value.trim().toLowerCase();let n=0;
+  groups.forEach(g=>{let any=false;$$('.pub-item',g).forEach(p=>{const hit=p.textContent.toLowerCase().includes(q);p.hidden=!hit;if(hit){any=true;n++}});g.hidden=!any});
+  count.textContent=q?(n?`${n} found`:'No matches. Try a shorter word.'):'';
+};
+tools.append(box,count);groups[0]?.before(tools);
+
+/* copy email */
+const mail=$('header a[href^="mailto:"]');
+if(mail){const b=make('button',{className:'copy',textContent:'Copy email'});
+  b.onclick=()=>navigator.clipboard.writeText(mail.textContent.trim()).then(()=>b.textContent='Copied',()=>b.textContent='Copy failed');
+  mail.after(b);}
+
+/* speaker-grille attack simulation */
+const dial=make('div',{className:'dial'}),c=make('canvas',{width:600,height:600}),x=c.getContext('2d');
+c.setAttribute('role','button');c.tabIndex=0;c.setAttribute('aria-label','Simulate an attack spreading');
+dial.append(c,make('p',{className:'graph-hint',textContent:'Press any dot to simulate an attack spreading.'}));
+$('header.section').append(dial);
+const dots=[{x:300,y:300}];
+for(let r=34;r<=272;r+=34){const n=Math.round(2*Math.PI*r/34);for(let i=0;i<n;i++){const a=i/n*2*Math.PI;dots.push({x:300+r*Math.cos(a),y:300+r*Math.sin(a)})}}
+let origin,start=0;
+const draw=now=>{
+  const front=origin?(now-start)*.45:-1;
+  x.clearRect(0,0,600,600);const ink=getComputedStyle(document.body).getPropertyValue('--ink');
+  dots.forEach(d=>{const gap=origin?front-Math.hypot(d.x-origin.x,d.y-origin.y):-1,hit=gap>0&&gap<160;
+    x.fillStyle=hit?'#E8601C':ink;x.beginPath();x.arc(d.x,d.y,hit?11:7,0,7);x.fill();});
+  if(origin){if(front<800)requestAnimationFrame(draw);else{origin=null;requestAnimationFrame(draw)}}
+};
+const fire=p=>{const idle=!origin;origin=p;start=performance.now();if(idle)requestAnimationFrame(draw)};
+c.onclick=e=>{const k=600/c.clientWidth;fire({x:e.offsetX*k,y:e.offsetY*k})};
+c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fire(dots[0])}};
+new MutationObserver(()=>requestAnimationFrame(draw)).observe(document.body,{attributeFilter:['data-theme']});
+requestAnimationFrame(draw);
+})();
+</script>
+<script>
+(()=>{
+const nodes=[...document.querySelectorAll('.topo li')],log=document.querySelector('.log'),run=document.getElementById('run');
+const steps=[['A phishing email captures a password.','Trained staff report the phishing email.'],['An unpatched flaw gives a shell on the web server.','The web server is patched, so the exploit fails.'],['The attacker moves into the internal network.','Segmentation stops lateral movement.'],['Records are copied out of the database.','Monitoring spots the unusual export and blocks it.']];
+let timers=[];
+const say=t=>log.append(Object.assign(document.createElement('li'),{textContent:t}));
+const reset=()=>{timers.forEach(clearTimeout);timers=[];nodes.forEach(n=>n.className='');log.textContent='';run.disabled=false};
+run.onclick=()=>{reset();run.disabled=true;
+  const on=[...document.querySelectorAll('.defs input')].map(i=>i.checked);let stopped=false;
+  steps.forEach((st,i)=>timers.push(setTimeout(()=>{
+    if(stopped)return;
+    nodes[i].className=on[i]?'held':'owned';say(st[on[i]?1:0]);
+    if(on[i]){stopped=true;say(`Blue team wins: attack stopped at stage ${i+1} of 4. Now turn that defence off and test the next layer.`);run.disabled=false}
+    else if(i===3){say('Red team wins. Pick at least one defence and run it again.');run.disabled=false}
+  },700*(i+1))));
+};
+document.getElementById('reset').onclick=reset;
+})();
+</script>
 </body>
 </html>
