@@ -39,9 +39,6 @@ h1{font-size:clamp(2.4rem,5.5vw,4rem);margin:1.25rem 0 1rem}
 .social-links svg{width:1.1rem;height:1.1rem;fill:currentColor}
 .stat-badges{gap:0;margin-top:1.75rem;border-top:1px solid var(--line)}
 .badge{font-size:.8rem;padding:.6rem 1rem .1rem 0;margin-right:1rem}
-.dial{text-align:center}
-.dial canvas{width:100%;max-width:300px;aspect-ratio:1;cursor:pointer}
-.graph-hint{font-size:.8rem;color:var(--muted);margin:.5rem 0 0}
 .copy,.tab-btn{font:500 .8rem 'Inter',sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:.35rem 1rem;cursor:pointer;box-shadow:0 2px 0 var(--line)}
 .copy{margin-left:.6rem}
 .copy:active,.tab-btn:active{transform:translateY(2px);box-shadow:none}
@@ -90,14 +87,7 @@ section.section>h2{position:static;margin-bottom:1rem}
 header.section{position:relative;border-radius:24px;padding-bottom:6rem}
 header.section::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4.5rem;background:var(--fjord);opacity:.22;border-radius:0 0 24px 24px;clip-path:polygon(0 70%,12% 25%,22% 60%,38% 5%,52% 65%,66% 30%,78% 70%,90% 20%,100% 55%,100% 100%,0 100%)}
 .news-card{border-radius:18px;border-top:4px solid var(--birch);transition:transform .2s}.news-card:hover{transform:translateY(-3px)}
-.defs{border:0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}.defs legend{font-weight:500;margin-bottom:.5rem}
-.defs label{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:.4rem 1rem;cursor:pointer}.defs label:has(:checked){border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}
-.defs input{accent-color:var(--pine)}
-.topo{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.75rem}
-.topo li{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:1.5rem .75rem;text-align:center;transition:.3s}
-.topo li.owned{border-color:var(--accent);background:#e8601c33}.topo li.held{border-color:var(--pine);background:#2f6b5733}
-.topo li.owned::after,.topo li.held::after{display:block;font-size:.75rem;content:"Compromised"}.topo li.held::after{content:"Defended"}
-.log{list-style:none;padding:0;font-size:.9rem;color:var(--muted)}#run:disabled{opacity:.5}
+.portrait{width:100%;max-width:280px;aspect-ratio:1;object-fit:cover;border-radius:50%;border:8px solid var(--birch);justify-self:center}
 </style>
 </head>
 <body>
@@ -111,7 +101,6 @@ header.section::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
     <div class="sidebar" role="navigation" aria-label="Main navigation">
         <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:1rem;color:white;">Navigation</h3>
         <a href="#summary">Professional Summary</a>
-        <a href="#range">Cyber Range</a>
         <a href="#experience">Work Experience</a>
         <a href="#education">Education</a>
         <a href="#certifications">Certifications</a>
@@ -130,8 +119,7 @@ header.section::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
         <!-- HEADER -->
         <header class="section" id="header">
             <div class="header-inner">
-                <img src="https://cache.sessionize.com/image/51f3-400o400o2-GM2xjTjTgYp1kU5NvtKJts.png"
-                     alt="Muhammad Mudassar Yamin Profile Picture" class="profile-pic">
+                
                 <div>
                     <h1>Muhammad Mudassar Yamin</h1>
                     <div class="contact-info">
@@ -161,6 +149,7 @@ header.section::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
                     </div>
                 </div>
             </div>
+        <img class="portrait" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyw3KHyiMxUHvlcDUWHdOW-MkWC5iX1bVTzyVfMhH0KA&amp;s" alt="Muhammad Mudassar Yamin" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://cache.sessionize.com/image/51f3-400o400o2-GM2xjTjTgYp1kU5NvtKJts.png'">
         </header>
 
         <!-- SUMMARY -->
@@ -169,16 +158,7 @@ header.section::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
             <p>Dr. Muhammad Mudassar Yamin is an Associate Professor at the Department of Information Security and Communication Technology, Norwegian University of Science and Technology (NTNU), and a member of the System Security Research Group. His research focuses on system security, penetration testing, security assessment, cyber ranges, and intrusion detection. He has authored over 70 research publications and presented his work at prominent conferences including DEF CON (32 and 33), Black Hat, SafeComp, and DefCamp. His contributions have been recognized by over 50 Fortune 500 companies and he holds a Ph.D. in Cyber Security from NTNU.</p>
         </section>
 
-        <section class="section" id="range">
-<h2>Try the cyber range</h2>
-<p>A small tabletop version of a range exercise. Choose the blue team’s defences, then launch the red team and watch how far it gets.</p>
-<fieldset class="defs"><legend>Blue team defences</legend>
-<label><input type="checkbox" value="0"> Phishing training</label><label><input type="checkbox" value="1"> Patch web server</label><label><input type="checkbox" value="2"> Network segmentation</label><label><input type="checkbox" value="3"> Monitoring and response</label></fieldset>
-<ol class="topo"><li>Staff inbox</li><li>Web server</li><li>Internal network</li><li>Database</li></ol>
-<div><button class="copy" id="run">Launch attack</button> <button class="copy" id="reset">Reset</button></div>
-<ul class="log" aria-live="polite"></ul>
-</section>
-<!-- EXPERIENCE -->
+        <!-- EXPERIENCE -->
         <section class="section" id="experience">
             <h2>Work Experience</h2>
             <h3>Associate Professor</h3>
@@ -391,6 +371,8 @@ header.section::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
         <section class="section" id="news">
             <h2>News and interviews</h2>
             <div class="news-grid">
+<article class="news-card"><div class="news-date">2024 · YouTube</div><div class="news-title"><a href="https://www.youtube.com/watch?v=Dda9DEp6Lvs" target="_blank" rel="noopener">Video interview: Team Norway at the European Cybersecurity Challenge 2024</a></div></article>
+<article class="news-card"><div class="news-date">2018 · DefCamp</div><div class="news-title"><a href="https://def.camp/muhammad-mudassar-yamin-defcamp-2018/" target="_blank" rel="noopener">Interview: most ATM attacks still use physical vectors</a></div></article>
 <article class="news-card"><div class="news-date">October 2026 · Schloss Dagstuhl</div><div class="news-title"><a href="https://www.dagstuhl.de/seminars/seminar-calendar/seminar-details/26422" target="_blank" rel="noopener">Dagstuhl Seminar 26422: cyber security experimentation beyond exercises and cyber ranges (participant)</a></div></article>
 <article class="news-card"><div class="news-date">2024 · Digi.no</div><div class="news-title"><a href="https://www.digi.no/artikler/debatt-hacking-kan-bli-avgjorende-for-nasjonal-sikkerhet/553227" target="_blank" rel="noopener">Opinion: hacking can become crucial to national security</a></div></article>
 <article class="news-card"><div class="news-date">November 2024 · Gemini</div><div class="news-title"><a href="https://gemini.no/2024/11/hacking-kan-bli-avgjorende-for-nasjonal-sikkerhet/" target="_blank" rel="noopener">Hacking could become crucial to national security</a></div></article>
@@ -399,7 +381,6 @@ header.section::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
 <article class="news-card"><div class="news-date">September 2023 · Norwegian SciTech News</div><div class="news-title"><a href="https://norwegianscitechnews.com/2023/09/practice-makes-the-hacker/" target="_blank" rel="noopener">Practice makes the hacker</a></div></article>
 <article class="news-card"><div class="news-date">March 2023 · Gemini</div><div class="news-title"><a href="https://gemini.no/2023/03/nar-huset-ditt-sladrer-pa-deg/" target="_blank" rel="noopener">When your house gossips about you</a></div></article>
 <article class="news-card"><div class="news-date">October 2018 · Politiforum</div><div class="news-title"><a href="https://www.politiforum.no/cyberkriminalitet-interpol-jens-petter-sandvik/norsk-forskning-pa-framtidens-politi-til-topps-i-interpol/148614" target="_blank" rel="noopener">Norwegian research on the police of the future reaches the top of Interpol</a></div></article>
-<article class="news-card"><div class="news-date">2018 · DefCamp</div><div class="news-title"><a href="https://def.camp/muhammad-mudassar-yamin-defcamp-2018/" target="_blank" rel="noopener">Interview: why most ATM attacks still use physical vectors</a></div></article>
 </div>
         </section>
 
@@ -723,45 +704,6 @@ if(mail){const b=make('button',{className:'copy',textContent:'Copy email'});
   b.onclick=()=>navigator.clipboard.writeText(mail.textContent.trim()).then(()=>b.textContent='Copied',()=>b.textContent='Copy failed');
   mail.after(b);}
 
-/* speaker-grille attack simulation */
-const dial=make('div',{className:'dial'}),c=make('canvas',{width:600,height:600}),x=c.getContext('2d');
-c.setAttribute('role','button');c.tabIndex=0;c.setAttribute('aria-label','Simulate an attack spreading');
-dial.append(c,make('p',{className:'graph-hint',textContent:'Press any dot to simulate an attack spreading.'}));
-$('header.section').append(dial);
-const dots=[{x:300,y:300}];
-for(let r=34;r<=272;r+=34){const n=Math.round(2*Math.PI*r/34);for(let i=0;i<n;i++){const a=i/n*2*Math.PI;dots.push({x:300+r*Math.cos(a),y:300+r*Math.sin(a)})}}
-let origin,start=0;
-const draw=now=>{
-  const front=origin?(now-start)*.45:-1;
-  x.clearRect(0,0,600,600);const ink=getComputedStyle(document.body).getPropertyValue('--ink');
-  dots.forEach(d=>{const gap=origin?front-Math.hypot(d.x-origin.x,d.y-origin.y):-1,hit=gap>0&&gap<160;
-    x.fillStyle=hit?'#E8601C':ink;x.beginPath();x.arc(d.x,d.y,hit?11:7,0,7);x.fill();});
-  if(origin){if(front<800)requestAnimationFrame(draw);else{origin=null;requestAnimationFrame(draw)}}
-};
-const fire=p=>{const idle=!origin;origin=p;start=performance.now();if(idle)requestAnimationFrame(draw)};
-c.onclick=e=>{const k=600/c.clientWidth;fire({x:e.offsetX*k,y:e.offsetY*k})};
-c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fire(dots[0])}};
-new MutationObserver(()=>requestAnimationFrame(draw)).observe(document.body,{attributeFilter:['data-theme']});
-requestAnimationFrame(draw);
-})();
-</script>
-<script>
-(()=>{
-const nodes=[...document.querySelectorAll('.topo li')],log=document.querySelector('.log'),run=document.getElementById('run');
-const steps=[['A phishing email captures a password.','Trained staff report the phishing email.'],['An unpatched flaw gives a shell on the web server.','The web server is patched, so the exploit fails.'],['The attacker moves into the internal network.','Segmentation stops lateral movement.'],['Records are copied out of the database.','Monitoring spots the unusual export and blocks it.']];
-let timers=[];
-const say=t=>log.append(Object.assign(document.createElement('li'),{textContent:t}));
-const reset=()=>{timers.forEach(clearTimeout);timers=[];nodes.forEach(n=>n.className='');log.textContent='';run.disabled=false};
-run.onclick=()=>{reset();run.disabled=true;
-  const on=[...document.querySelectorAll('.defs input')].map(i=>i.checked);let stopped=false;
-  steps.forEach((st,i)=>timers.push(setTimeout(()=>{
-    if(stopped)return;
-    nodes[i].className=on[i]?'held':'owned';say(st[on[i]?1:0]);
-    if(on[i]){stopped=true;say(`Blue team wins: attack stopped at stage ${i+1} of 4. Now turn that defence off and test the next layer.`);run.disabled=false}
-    else if(i===3){say('Red team wins. Pick at least one defence and run it again.');run.disabled=false}
-  },700*(i+1))));
-};
-document.getElementById('reset').onclick=reset;
 })();
 </script>
 </body>
