@@ -88,6 +88,23 @@ header.section{position:relative;border-radius:24px;padding-bottom:6rem}
 header.section::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4.5rem;background:var(--fjord);opacity:.22;border-radius:0 0 24px 24px;clip-path:polygon(0 70%,12% 25%,22% 60%,38% 5%,52% 65%,66% 30%,78% 70%,90% 20%,100% 55%,100% 100%,0 100%)}
 .news-card{border-radius:18px;border-top:4px solid var(--birch);transition:transform .2s}.news-card:hover{transform:translateY(-3px)}
 .portrait{width:100%;max-width:280px;aspect-ratio:1;object-fit:cover;border-radius:50%;border:8px solid var(--birch);justify-self:center}
+.honours{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+.honour{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:18px;padding:1.25rem;transition:transform .2s}
+.honour:hover{transform:translateY(-4px)}.honour span{font-size:.8rem;color:var(--muted)}.honour h3{margin:.4rem 0;font-size:1.3rem}.honour p{margin:0;font-size:.9rem;color:var(--muted)}
+.fortune{display:flex;align-items:center;gap:1.5rem;margin:1.5rem 0;padding:1.5rem;border-radius:18px;background:#1F2B31;color:#FAFAF7}
+.fortune b{font-size:clamp(3rem,8vw,5rem);line-height:1;font-weight:500;color:#FF8A4C}.fortune span{font-size:1.15rem;max-width:22rem}
+.wall{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.5rem}
+.wall li{margin:0;padding:.8rem;text-align:center;font-weight:500;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.wall li:hover{border-color:var(--accent)}.wall small{display:block;font-weight:400;color:var(--muted)}
+.more{border-bottom:1px solid var(--line);padding:.9rem 0}.more summary{cursor:pointer;font-weight:500}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 0}
+.chips li{margin:0;padding:.3rem .8rem;border:1px solid var(--line);border-radius:99px;font-size:.85rem;background:var(--paper)}
+.timeline{border-left:2px solid var(--line)}
+.role{position:relative;padding:0 0 1.5rem 1.5rem}.role h3{margin:0}.role p{margin:.25rem 0;color:var(--muted)}
+.role::before{content:"";position:absolute;left:-7px;top:.35rem;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+summary.pub-year-label{cursor:pointer}
+.venue ul{list-style:none;padding:0;margin:0}.venue li{padding:.6rem 0;border-top:1px solid var(--line);font-size:.9rem;margin:0}.venue small{display:block;color:var(--muted)}.venue li span{display:block;font-size:.82rem}.venue .flag{font-size:1.4rem;color:var(--ink)}.venue h3{font-size:1.1rem}
+.venue li.pub-item{padding:.6rem 0;border-bottom:0;border-radius:0}.venue li.pub-item:hover{background:none;padding-inline:0}
 </style>
 </head>
 <body>
@@ -154,34 +171,32 @@ header.section::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
 
         <!-- SUMMARY -->
         <section class="section" id="summary">
-            <h2>Professional Summary</h2>
-            <p>Dr. Muhammad Mudassar Yamin is an Associate Professor at the Department of Information Security and Communication Technology, Norwegian University of Science and Technology (NTNU), and a member of the System Security Research Group. His research focuses on system security, penetration testing, security assessment, cyber ranges, and intrusion detection. He has authored over 70 research publications and presented his work at prominent conferences including DEF CON (32 and 33), Black Hat, SafeComp, and DefCamp. His contributions have been recognized by over 50 Fortune 500 companies and he holds a Ph.D. in Cyber Security from NTNU.</p>
-        </section>
+<h2>Professional Summary</h2>
+<p>Dr. Muhammad Mudassar Yamin is an Associate Professor at the Department of Information Security and Communication Technology, Norwegian University of Science and Technology (NTNU), and a member of the System Security Research Group. His research focuses on system security, penetration testing, security assessment, cyber ranges, and intrusion detection. He has authored over 70 research publications and presented his work at prominent conferences including DEF CON (32 and 33), Black Hat, SafeComp, and DefCamp. His contributions have been recognized by over 50 Fortune 500 companies and he holds a Ph.D. in Cyber Security from NTNU.</p>
+<ul class="chips"><li>Cyber ranges</li><li>Penetration testing</li><li>Security assessment</li><li>Intrusion detection</li><li>AI for security</li></ul>
+</section>
 
         <!-- EXPERIENCE -->
         <section class="section" id="experience">
-            <h2>Work Experience</h2>
-            <h3>Associate Professor</h3>
+<h2>Work Experience</h2>
+<div class="timeline"><div class="role"><h3>Associate Professor</h3>
             <p>Department of Information Security and Communication Technology, NTNU · 2023 – Present</p>
             <ul class="list-disc">
                 <li>Conduct research in system security, penetration testing, security assessment, and intrusion detection</li>
                 <li>Teach courses in ethical hacking and secure infrastructure, and supervise master's theses</li>
                 <li>Supervise master's and PhD students</li>
                 <li>Active participant in the Norwegian Cyber Range (NCR) project</li>
-            </ul>
-            <h3>Postdoctoral Researcher</h3>
+            </ul></div><div class="role"><h3>Postdoctoral Researcher</h3>
             <p>NTNU · 2022 – 2023</p>
-            <p>Project: <em>"AI-based cyber range scenarios management and training"</em></p>
-            <h3>Ph.D. Candidate</h3>
+            <p>Project: <em>"AI-based cyber range scenarios management and training"</em></p></div><div class="role"><h3>Ph.D. Candidate</h3>
             <p>NTNU · 2018 – 2022</p>
-            <p>Thesis: <em>"Modelling and Analyzing Attack-Defense Scenarios for Cyber-Ranges"</em></p>
-            <h3>Information Security Consultant</h3>
+            <p>Thesis: <em>"Modelling and Analyzing Attack-Defense Scenarios for Cyber-Ranges"</em></p></div><div class="role"><h3>Information Security Consultant</h3>
             <p>Prior to 2018</p>
             <ul class="list-disc">
                 <li>Served multiple government and private clients</li>
                 <li>Performed security assessment of major financial institutions and critical infrastructure</li>
-            </ul>
-        </section>
+            </ul></div></div>
+</section>
 
         <!-- EDUCATION -->
         <section class="section" id="education">
@@ -198,33 +213,15 @@ header.section::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
 
         <!-- CERTIFICATIONS -->
         <section class="section" id="certifications">
-            <h2>Certifications</h2>
-            <ul class="list-disc">
-                <li>OSCE (Offensive Security Certified Expert)</li>
-                <li>OSCP (Offensive Security Certified Professional)</li>
-                <li>LPT-MASTER (Licensed Penetration Tester Master)</li>
-                <li>CEH (Certified Ethical Hacker)</li>
-                <li>CHFI (Computer Hacking Forensic Investigator)</li>
-                <li>CPTE (Certified Penetration Testing Engineer)</li>
-                <li>CISSO (Certified Information Systems Security Officer)</li>
-                <li>CBP (Certified Blockchain Professional)</li>
-                <li>Cisco Certified CyberOps Associate (2018–2021, expired)</li>
-            </ul>
-        </section>
+<h2>Certifications</h2>
+<div class="honours"><article class="honour"><h3>Offensive security</h3><ul class="chips"><li>OSCE</li><li>OSCP</li><li>LPT-MASTER</li><li>CEH</li><li>CPTE</li></ul></article><article class="honour"><h3>Forensics, management and more</h3><ul class="chips"><li>CHFI</li><li>CISSO</li><li>CBP</li><li>NASA ARSET training</li><li>Cisco CyberOps Associate (2018–2021, expired)</li></ul></article></div>
+</section>
 
         <!-- SKILLS -->
         <section class="section" id="skills">
-            <h2>Skills</h2>
-            <ul class="list-disc">
-                <li>System security &amp; penetration testing</li>
-                <li>Security assessment &amp; intrusion detection</li>
-                <li>Cyber range design, deployment, and scenario management</li>
-                <li>AI/LLM applications in cybersecurity</li>
-                <li>Open-source intelligence (OSINT)</li>
-                <li>Research and development</li>
-                <li>Teaching, supervision, and curriculum development</li>
-            </ul>
-        </section>
+<h2>Skills</h2>
+<div class="honours"><article class="honour"><h3>Offence and defence</h3><ul class="chips"><li>System security</li><li>Penetration testing</li><li>Security assessment</li><li>Intrusion detection</li></ul></article><article class="honour"><h3>Cyber ranges</h3><ul class="chips"><li>Design</li><li>Deployment</li><li>Scenario management</li></ul></article><article class="honour"><h3>AI and intelligence</h3><ul class="chips"><li>AI/LLM in cybersecurity</li><li>OSINT</li></ul></article><article class="honour"><h3>Academic</h3><ul class="chips"><li>Research and development</li><li>Teaching</li><li>Supervision</li><li>Curriculum development</li></ul></article></div>
+</section>
 
         <!-- TEACHING -->
         <section class="section" id="teaching">
@@ -266,228 +263,13 @@ header.section::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
             <!-- Theses Tab -->
             <div class="tab-panel" id="tab-theses">
                 <div class="nva-link-banner">
-                    📚 Thesis list loaded from
+                    📚 Full thesis records:
                     <a href="https://nva.sikt.no/filter?query=Muhammad+Mudassar+Yamin&publisher=D61B0D47-C78A-48DC-8537-3AD87DEF4D5B&topLevelOrganization=194.0.0.0&results=50&category=DegreeMaster&from=0"
                        target="_blank" rel="noopener">NVA (Norwegian Scientific Index) ↗</a>
                 </div>
                 <div id="thesis-container">
-                    <div class="thesis-loader">
-                        <div class="spinner"></div>
-                        <div>Loading supervised theses from NVA...</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- PUBLICATIONS -->
-        <section class="section" id="publications">
-            <h2>Selected Publications</h2>
-            <p style="font-size:0.88rem;color:#888;margin-bottom:1rem;">
-                Full publication list: <a href="https://nva.sikt.no/research-profile/997884" target="_blank" rel="noopener">NVA Profile</a> ·
-                <a href="https://scholar.google.com/citations?user=Do_xVQMAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
-            </p>
-
-            <div class="pub-year-group">
-                <div class="pub-year-label">2026</div>
-                <div class="pub-item">Yamin, M. M.; Katt, B. (2026). <a href="https://doi.org/10.1016/j.nexres.2026.102500" target="_blank" rel="noopener">A cyber security exercise scenario description language for the open cyber range.</a> <em>Next Research, 13, 102500.</em></div>
-                <div class="pub-item">Lal, C.; Yamin, M. M.; Spathoulas, G. (2026). <a href="https://doi.org/10.1007/s10207-026-01226-0" target="_blank" rel="noopener">Navigating cyber range federations: an exploration of current landscape, obstacles, and prospects.</a> <em>International Journal of Information Security.</em></div>
-                <div class="pub-item">Lundli, S.; Hashmi, E.; Yamin, M. M.; Katt, B. (2026). <a href="https://ieeexplore.ieee.org/document/11623199" target="_blank" rel="noopener">A Design Science Approach to Bridging Operational Cyber Detection and Strategic Crisis Management.</a> <em>IEEE Access.</em></div>
-                <div class="pub-item">Katper, S. H.; Hashmi, E.; Mujtaba, G.; Yamin, M. M.; Mughal, M. H.; Ullah, M. (2026). <a href="https://hdl.handle.net/11250/5505597" target="_blank" rel="noopener">SELFIE-Net: Self-supervised Learning and Feature-Intensified Emotion Network for Facial Emotion Recognition.</a> <em>IEEE Transactions on Cognitive and Developmental Systems.</em></div>
-                                <div class="pub-item">Karlsen, S. S.; Yamin, M. M.; Hashmi, E.; Katt, B.; Ullah, M. (2026). <a href="https://doi.org/10.1016/j.jisa.2025.104351" target="_blank" rel="noopener">Securing large language models: A quantitative assurance framework approach.</a> <em>Journal of Information Security and Applications.</em></div>
-            </div>
-
-            <div class="pub-year-group">
-                <div class="pub-year-label">2025</div>
-                <div class="pub-item">Yamin, M. M.; Yamin, S.; Ullah, M. (2025). <a href="https://doi.org/10.1109/EUVIP66349.2025.11238828" target="_blank" rel="noopener">Vision Language Models for Understanding OSINT Images.</a> <em>European Workshop on Visual Information Processing.</em></div>
-                                <div class="pub-item">Palumickas, M.; Yamin, M. M.; Katt, B.; Lal, C. (2025). <a href="https://doi.org/10.1007/s10207-025-01179-w" target="_blank" rel="noopener">Evaluating ASCERT: generative AI for cyber-range scenario generation.</a> <em>International Journal of Information Security.</em></div>
-                <div class="pub-item">Sadlek, L.; Yamin, M. M.; Čeleda, P.; Katt, B. (2025). <a href="https://doi.org/10.1016/j.jisa.2024.103956" target="_blank" rel="noopener">Severity-based triage of cybersecurity incidents using kill chain attack graphs.</a> <em>Journal of Information Security and Applications.</em></div>
-            </div>
-
-            <div class="pub-year-group">
-                <div class="pub-year-label">2024</div>
-                <div class="pub-item">Yamin, M. M.; Hashmi, E.; Ullah, M.; Katt, B. (2024). <a href="https://doi.org/10.1109/ACCESS.2024.3468914" target="_blank" rel="noopener">Applications of LLMs for Generating Cyber Security Exercise Scenarios.</a> <em>IEEE Access.</em></div>
-                <div class="pub-item">Zafar, A.; Yamin, M. M.; Katt, B.; Torseth, E. (2024). <a href="https://doi.org/10.1016/j.eswa.2024.124436" target="_blank" rel="noopener">All flags are not created equal: A deep look into CTF Scoring Algorithms.</a> <em>Expert Systems With Applications.</em></div>
-                <div class="pub-item">Hashmi, E.; Yamin, M. M.; Yildirim-Yayilgan, S. (2024). <a href="https://doi.org/10.1007/s43681-024-00529-z" target="_blank" rel="noopener">Securing tomorrow: a comprehensive survey on the synergy of Artificial Intelligence and information security.</a> <em>AI and Ethics.</em></div>
-            </div>
-
-            <div class="pub-year-group">
-                <div class="pub-year-label">2023</div>
-                <div class="pub-item">Balto, K. E. E.; Yamin, M. M.; Shalaginov, A.; Katt, B. (2023). <a href="https://doi.org/10.3390/s23063071" target="_blank" rel="noopener">Hybrid IoT Cyber Range.</a> <em>Sensors.</em></div>
-                <div class="pub-item">Shukla, A.; Katt, B.; Yamin, M. M. (2023). <a href="https://doi.org/10.1007/s10207-023-00709-8" target="_blank" rel="noopener">A quantitative framework for security assurance evaluation and selection of cloud services.</a> <em>International Journal of Information Security.</em></div>
-                <div class="pub-item">Færøy, F. L.; Yamin, M. M.; Shukla, A.; Katt, B. (2023). <a href="https://doi.org/10.3390/s23020733" target="_blank" rel="noopener">Automatic Verification and Execution of Cyber Attack on IoT Devices.</a> <em>Sensors.</em></div>
-            </div>
-
-            <div class="pub-year-group">
-                <div class="pub-year-label">2022 and earlier (selected)</div>
-                <div class="pub-item">Yamin, M. M.; Katt, B. (2022). <a href="https://doi.org/10.1016/j.cose.2022.102635" target="_blank" rel="noopener">Modeling and executing cyber security exercise scenarios in cyber ranges.</a> <em>Computers &amp; Security</em>, 116, 102635.</div>
-                <div class="pub-item">Yamin, M. M.; Katt, B. (2022). <a href="https://doi.org/10.1016/j.cose.2022.102892" target="_blank" rel="noopener">Use of cyber attack and defense agents in cyber ranges: A case study.</a> <em>Computers &amp; Security.</em></div>
-                <div class="pub-item">Yamin, M. M.; Ullah, M.; Ullah, H.; Katt, B. (2021). <a href="https://doi.org/10.1016/j.jisa.2020.102722" target="_blank" rel="noopener">Weaponized AI for cyber attacks.</a> <em>Journal of Information Security and Applications</em>, 57, 102722.</div>
-                <div class="pub-item">Yamin, M. M.; Katt, B.; Nowostawski, M. (2021). <a href="https://doi.org/10.1016/j.cose.2021.102450" target="_blank" rel="noopener">Serious games as a tool to model attack and defense scenarios for cyber-security exercises.</a> <em>Computers &amp; Security</em>, 110, 102450.</div>
-                <div class="pub-item">Yamin, M. M.; Katt, B.; Gkioulos, V. (2020). <a href="https://doi.org/10.1016/j.cose.2019.101636" target="_blank" rel="noopener">Cyber ranges and security testbeds: Scenarios, functions, tools and architecture.</a> <em>Computers &amp; Security</em>, 88, 101636.</div>
-            </div>
-        </section>
-
-        <!-- LECTURES -->
-        <section class="section" id="lectures">
-            <h2>Lectures and Presentations</h2>
-            <ul class="list-disc">
-                <li><a href="https://github.com/muhammadmudassaryamin/CV/blob/main/lectures/PCC-2026%20Day%202%20Mudassar.pdf" target="_blank" rel="noopener">Offensive Cyber Security Operations with AI</a> · PCC 2026, November 2026</li>
-                <li><a href="https://github.com/muhammadmudassaryamin/CV/blob/main/lectures/PCC-2026%20Day%201%20Mudassar.pdf" target="_blank" rel="noopener">Beyond Human Hackers: Playing the Orchestra, Not the Instrument</a> · PCC 2026, November 2026</li>
-                <li><a href="https://icomet.iba-suk.edu.pk/index.html" target="_blank" rel="noopener">From Publications to Production: ScienceOps in a Cyber Range</a> · Invited talk, iCoMET 2026</li>
-                <li><a href="https://github.com/muhammadmudassaryamin/CV/blob/main/lectures/Defcon%2033.pdf" target="_blank" rel="noopener">DEF CON 33: What Europeans are doing right about cybersecurity? Lessons from ENISA and the US National Cybersecurity Strategy</a> · Las Vegas, 2025</li>
-                <li><a href="https://github.com/muhammadmudassaryamin/CV/blob/main/lectures/SecAssure2024.pdf" target="_blank" rel="noopener">AI-Assisted Assurance Profile Creation for System Security Assurance</a> · SecAssure at ESORICS, Bydgoszcz, 2024</li>
-                <li><a href="https://github.com/muhammadmudassaryamin/CV/blob/main/lectures/defcon32.pdf" target="_blank" rel="noopener">DEF CON 32 (RTV) – Combining Uncensored and Censored LLMs for Ransomware Generation</a> · Las Vegas, 2024</li>
-                <li><a href="https://github.com/muhammadmudassaryamin/CV/blob/main/lectures/NCR-MY.pdf" target="_blank" rel="noopener">Norwegian Cyber Range 2023 Status</a></li>
-                <li><a href="https://github.com/muhammadmudassaryamin/CV/blob/main/lectures/Mudassar-Defcamp-2019.pdf" target="_blank" rel="noopener">DefCamp 2019: Detecting Windows Based Exploit Chains by Means of Event Correlation and Process Monitoring</a> · Bucharest, 2019</li>
-                <li><a href="https://www.slideshare.net/DefCamp/implementation-of-information-security-techniques-on-modern-android-based-kiosk-atmremittance-machines" target="_blank" rel="noopener">DefCamp 2018 – Implementation of information security techniques on modern android based Kiosk ATM/remittance machines</a></li>
-                <li><a href="https://github.com/muhammadmudassaryamin/CV/blob/main/lectures/Mudassar-slides.pdf" target="_blank" rel="noopener">Interpol Thinkathon 2018 – Smart city policing concept</a></li>
-            <li><a href="https://def.camp/wp-content/uploads/dc2023/Muhammad%20Mudassar%20Yamin.pdf" target="_blank" rel="noopener">DefCamp 2023: Weaponized AI for cyber attacks (slides)</a></li>
-<li><a href="https://def.camp/speaker/muhammad-mudassar-yamin-3/" target="_blank" rel="noopener">DefCamp: Cyber range in a nutshell</a></li>
-<li><a href="https://def.camp/archives/" target="_blank" rel="noopener">DefCamp archive: talk videos and slides</a></li>
-<li><a href="https://hdl.handle.net/11250/3736700" target="_blank" rel="noopener">DEF CON 32: research archive record</a></li>
-</ul>
-        </section>
-
-        <!-- AWARDS -->
-        <section class="section" id="awards">
-            <h2>Awards &amp; Recognition</h2>
-            <ul class="list-disc">
-                <li><strong>Innovation Medal</strong>, INTERPOL – for developing smart city policing concepts</li>
-                <li><strong>Academic Excellence Award</strong>, Barani Institute of Information Technology</li>
-                <li><strong>Outstanding Reviewer Award</strong>, European Workshop on Visual Information Processing (EUVIP 2025)</li>
-                <li><strong>Appreciation Letter</strong>, French Military – for contributions to cybersecurity</li>
-                <li><strong>Appreciation Letter</strong>, Pakistan Counter Terrorism Department – for contributions to cybersecurity</li>
-                <li><strong>Recognized</strong> by over 50 Fortune 500 companies for cybersecurity contributions</li>
-            </ul>
-        </section>
-
-        <!-- LANGUAGES -->
-        <section class="section" id="languages">
-            <h2>Languages</h2>
-            <p>English (Fluent) &nbsp;·&nbsp; Norwegian (Working proficiency) &nbsp;·&nbsp; Urdu/Punjabi (Native)</p>
-        </section>
-
-        <!-- NEWS -->
-        <section class="section" id="news">
-            <h2>News and interviews</h2>
-            <div class="news-grid">
-<article class="news-card"><div class="news-date">2024 · YouTube</div><div class="news-title"><a href="https://www.youtube.com/watch?v=Dda9DEp6Lvs" target="_blank" rel="noopener">Video interview: Team Norway at the European Cybersecurity Challenge 2024</a></div></article>
-<article class="news-card"><div class="news-date">2018 · DefCamp</div><div class="news-title"><a href="https://def.camp/muhammad-mudassar-yamin-defcamp-2018/" target="_blank" rel="noopener">Interview: most ATM attacks still use physical vectors</a></div></article>
-<article class="news-card"><div class="news-date">October 2026 · Schloss Dagstuhl</div><div class="news-title"><a href="https://www.dagstuhl.de/seminars/seminar-calendar/seminar-details/26422" target="_blank" rel="noopener">Dagstuhl Seminar 26422: cyber security experimentation beyond exercises and cyber ranges (participant)</a></div></article>
-<article class="news-card"><div class="news-date">2024 · Digi.no</div><div class="news-title"><a href="https://www.digi.no/artikler/debatt-hacking-kan-bli-avgjorende-for-nasjonal-sikkerhet/553227" target="_blank" rel="noopener">Opinion: hacking can become crucial to national security</a></div></article>
-<article class="news-card"><div class="news-date">November 2024 · Gemini</div><div class="news-title"><a href="https://gemini.no/2024/11/hacking-kan-bli-avgjorende-for-nasjonal-sikkerhet/" target="_blank" rel="noopener">Hacking could become crucial to national security</a></div></article>
-<article class="news-card"><div class="news-date">September 2024 · DN</div><div class="news-title"><a href="https://www.dn.no/innlegg/ki/falske-nyheter/desinformasjon/kunstig-intelligens-jakter-pa-desinformasjon/2-1-1704801" target="_blank" rel="noopener">Artificial intelligence hunts down disinformation</a></div></article>
-<article class="news-card"><div class="news-date">October 2023 · Digi.no</div><div class="news-title"><a href="https://www.digi.no/artikler/den-ma-tidlig-krokes-som-god-datasnok-skal-bli/537490" target="_blank" rel="noopener">To become a hacker you should start at an early age</a></div></article>
-<article class="news-card"><div class="news-date">September 2023 · Norwegian SciTech News</div><div class="news-title"><a href="https://norwegianscitechnews.com/2023/09/practice-makes-the-hacker/" target="_blank" rel="noopener">Practice makes the hacker</a></div></article>
-<article class="news-card"><div class="news-date">March 2023 · Gemini</div><div class="news-title"><a href="https://gemini.no/2023/03/nar-huset-ditt-sladrer-pa-deg/" target="_blank" rel="noopener">When your house gossips about you</a></div></article>
-<article class="news-card"><div class="news-date">October 2018 · Politiforum</div><div class="news-title"><a href="https://www.politiforum.no/cyberkriminalitet-interpol-jens-petter-sandvik/norsk-forskning-pa-framtidens-politi-til-topps-i-interpol/148614" target="_blank" rel="noopener">Norwegian research on the police of the future reaches the top of Interpol</a></div></article>
-</div>
-        </section>
-
-        <!-- HOBBIES -->
-        <section class="section" id="hobbies">
-            <h2>Hobbies and Travel</h2>
-            <div id="instagram-feed" class="text-center" aria-label="Instagram Feed">
-                <script src="https://static.elfsight.com/platform/platform.js" async data-lazy></script>
-                <div class="elfsight-app-3092489e-d6bc-4677-8d08-dc3845bd6433" data-elfsight-app-lazy></div>
-            </div>
-        </section>
-
-    </div><!-- /content -->
-
-    <script>
-        /* ── Tab switcher ── */
-        function showTab(name, btn) {
-            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById('tab-' + name).classList.add('active');
-            btn.classList.add('active');
-            if (name === 'theses' && !window._thesesLoaded) loadTheses();
-        }
-
-        /* ── NVA Thesis Loader ── */
-        async function loadTheses() {
-            window._thesesLoaded = true;
-            const container = document.getElementById('thesis-container');
-
-            // Try NVA API — public, no auth required
-            // Person ID 997884 from https://nva.sikt.no/research-profile/997884
-            const personId = '997884';
-            const apiUrl = `https://api.nva.unit.no/search/resources?contributor=https%3A%2F%2Fapi.nva.unit.no%2Fcristin%2Fperson%2F${personId}&category=DegreeMaster&size=50&sort=date&sortOrder=desc`;
-
-            try {
-                const res = await fetch(apiUrl, { headers: { 'Accept': 'application/json' } });
-                if (!res.ok) throw new Error('API ' + res.status);
-                const data = await res.json();
-                const hits = data.hits || [];
-
-                if (hits.length === 0) {
-                    showFallback(container);
-                    return;
-                }
-
-                renderTheses(container, hits);
-            } catch (e) {
-                console.warn('NVA API failed:', e);
-                showFallback(container);
-            }
-        }
-
-        function renderTheses(container, hits) {
-            const ul = document.createElement('ul');
-            ul.className = 'thesis-list';
-
-            hits.forEach(hit => {
-                const title = hit.mainTitle || (hit.title && hit.title.nb) || (hit.title && hit.title.en) || 'Untitled';
-                const year = hit.publicationDate?.year || (hit.date && hit.date.year) || '';
-                const doiLink = hit.doi ? `https://doi.org/${hit.doi}` : (hit.id || '#');
-
-                // Figure out role (main/co supervisor) based on contributor list
-                let role = 'Supervisor';
-                if (hit.contributors && Array.isArray(hit.contributors)) {
-                    const myContrib = hit.contributors.find(c => {
-                        const id = c.identity?.id || '';
-                        return id.includes('997884');
-                    });
-                    if (myContrib) {
-                        const roleName = (myContrib.role?.type || '').toLowerCase();
-                        if (roleName.includes('co') || roleName.includes('second')) {
-                            role = 'Co-supervisor';
-                        }
-                    }
-                }
-
-                const authors = (hit.contributors || [])
-                    .filter(c => {
-                        const r = (c.role?.type || '').toLowerCase();
-                        return r === 'creator' || r === 'author' || r === '';
-                    })
-                    .slice(0, 3)
-                    .map(c => c.identity?.name || '')
-                    .filter(Boolean)
-                    .join('; ');
-
-                const li = document.createElement('li');
-                li.className = 'thesis-item';
-                li.innerHTML = `
-                    <div class="thesis-title">
-                        <a href="${doiLink}" target="_blank" rel="noopener">${escHtml(title)}</a>
-                    </div>
-                    <div class="thesis-meta">
-                        ${authors ? `<span>👤 ${escHtml(authors)}</span>` : ''}
-                        ${year ? `<span>📅 ${year}</span>` : ''}
-                        <span class="thesis-role ${role === 'Co-supervisor' ? 'role-co' : 'role-main'}">${role}</span>
-                    </div>`;
-                ul.appendChild(li);
-            });
-
-            container.innerHTML = `<p style="font-size:0.85rem;color:#888;margin-bottom:0.75rem;">${hits.length} thesis/theses found</p>`;
-            container.appendChild(ul);
-        }
-
-        function showFallback(container) {
-            container.innerHTML = `
-                <div style="padding:1rem;background:var(--bg-light);border-radius:8px;border:1px solid #E2E8F0;">
+                    
+                <div>
                     <p style="margin:0 0 0.5rem;font-weight:600;">Supervised theses (partial list)</p>
                     <ul class="thesis-list">
     <li class="thesis-item">
@@ -606,11 +388,104 @@ header.section::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
                         For the full list, visit the
                         <a href="https://nva.sikt.no/filter?query=Muhammad+Mudassar+Yamin&publisher=D61B0D47-C78A-48DC-8537-3AD87DEF4D5B&topLevelOrganization=194.0.0.0&results=50&category=DegreeMaster&from=0" target="_blank" rel="noopener">NVA profile ↗</a>
                     </p>
-                </div>`;
-        }
+                </div></div>
+            </div>
+        </section>
 
-        function escHtml(str) {
-            return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        <!-- PUBLICATIONS -->
+        <section class="section" id="publications">
+            <h2>Selected Publications</h2>
+            <p style="font-size:0.88rem;color:#888;margin-bottom:1rem;">
+                Full publication list: <a href="https://nva.sikt.no/research-profile/997884" target="_blank" rel="noopener">NVA Profile</a> ·
+                <a href="https://scholar.google.com/citations?user=Do_xVQMAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
+            </p>
+
+            <div class="honours"><article class="honour venue pub-year-group"><h3>2026</h3><ul><li class="pub-item"><a href="https://doi.org/10.1016/j.nexres.2026.102500" target="_blank" rel="noopener">A cyber security exercise scenario description language for the open cyber range.</a><span><em>Next Research, 13, 102500.</em></span><small>Yamin, M. M.; Katt, B.</small></li><li class="pub-item"><a href="https://doi.org/10.1007/s10207-026-01226-0" target="_blank" rel="noopener">Navigating cyber range federations: an exploration of current landscape, obstacles, and prospects.</a><span><em>International Journal of Information Security.</em></span><small>Lal, C.; Yamin, M. M.; Spathoulas, G.</small></li><li class="pub-item"><a href="https://ieeexplore.ieee.org/document/11623199" target="_blank" rel="noopener">A Design Science Approach to Bridging Operational Cyber Detection and Strategic Crisis Management.</a><span><em>IEEE Access.</em></span><small>Lundli, S.; Hashmi, E.; Yamin, M. M.; Katt, B.</small></li><li class="pub-item"><a href="https://hdl.handle.net/11250/5505597" target="_blank" rel="noopener">SELFIE-Net: Self-supervised Learning and Feature-Intensified Emotion Network for Facial Emotion Recognition.</a><span><em>IEEE Transactions on Cognitive and Developmental Systems.</em></span><small>Katper, S. H.; Hashmi, E.; Mujtaba, G.; Yamin, M. M.; Mughal, M. H.; Ullah, M.</small></li><li class="pub-item"><a href="https://doi.org/10.1016/j.jisa.2025.104351" target="_blank" rel="noopener">Securing large language models: A quantitative assurance framework approach.</a><span><em>Journal of Information Security and Applications.</em></span><small>Karlsen, S. S.; Yamin, M. M.; Hashmi, E.; Katt, B.; Ullah, M.</small></li></ul></article><article class="honour venue pub-year-group"><h3>2025</h3><ul><li class="pub-item"><a href="https://doi.org/10.1109/EUVIP66349.2025.11238828" target="_blank" rel="noopener">Vision Language Models for Understanding OSINT Images.</a><span><em>European Workshop on Visual Information Processing.</em></span><small>Yamin, M. M.; Yamin, S.; Ullah, M.</small></li><li class="pub-item"><a href="https://doi.org/10.1007/s10207-025-01179-w" target="_blank" rel="noopener">Evaluating ASCERT: generative AI for cyber-range scenario generation.</a><span><em>International Journal of Information Security.</em></span><small>Palumickas, M.; Yamin, M. M.; Katt, B.; Lal, C.</small></li><li class="pub-item"><a href="https://doi.org/10.1016/j.jisa.2024.103956" target="_blank" rel="noopener">Severity-based triage of cybersecurity incidents using kill chain attack graphs.</a><span><em>Journal of Information Security and Applications.</em></span><small>Sadlek, L.; Yamin, M. M.; Čeleda, P.; Katt, B.</small></li></ul></article><article class="honour venue pub-year-group"><h3>2024</h3><ul><li class="pub-item"><a href="https://doi.org/10.1109/ACCESS.2024.3468914" target="_blank" rel="noopener">Applications of LLMs for Generating Cyber Security Exercise Scenarios.</a><span><em>IEEE Access.</em></span><small>Yamin, M. M.; Hashmi, E.; Ullah, M.; Katt, B.</small></li><li class="pub-item"><a href="https://doi.org/10.1016/j.eswa.2024.124436" target="_blank" rel="noopener">All flags are not created equal: A deep look into CTF Scoring Algorithms.</a><span><em>Expert Systems With Applications.</em></span><small>Zafar, A.; Yamin, M. M.; Katt, B.; Torseth, E.</small></li><li class="pub-item"><a href="https://doi.org/10.1007/s43681-024-00529-z" target="_blank" rel="noopener">Securing tomorrow: a comprehensive survey on the synergy of Artificial Intelligence and information security.</a><span><em>AI and Ethics.</em></span><small>Hashmi, E.; Yamin, M. M.; Yildirim-Yayilgan, S.</small></li></ul></article><article class="honour venue pub-year-group"><h3>2023</h3><ul><li class="pub-item"><a href="https://doi.org/10.3390/s23063071" target="_blank" rel="noopener">Hybrid IoT Cyber Range.</a><span><em>Sensors.</em></span><small>Balto, K. E. E.; Yamin, M. M.; Shalaginov, A.; Katt, B.</small></li><li class="pub-item"><a href="https://doi.org/10.1007/s10207-023-00709-8" target="_blank" rel="noopener">A quantitative framework for security assurance evaluation and selection of cloud services.</a><span><em>International Journal of Information Security.</em></span><small>Shukla, A.; Katt, B.; Yamin, M. M.</small></li><li class="pub-item"><a href="https://doi.org/10.3390/s23020733" target="_blank" rel="noopener">Automatic Verification and Execution of Cyber Attack on IoT Devices.</a><span><em>Sensors.</em></span><small>Færøy, F. L.; Yamin, M. M.; Shukla, A.; Katt, B.</small></li></ul></article><article class="honour venue pub-year-group"><h3>2022 and earlier (selected)</h3><ul><li class="pub-item"><small>2022</small><a href="https://doi.org/10.1016/j.cose.2022.102635" target="_blank" rel="noopener">Modeling and executing cyber security exercise scenarios in cyber ranges.</a><span><em>Computers &amp; Security</em>, 116, 102635.</span><small>Yamin, M. M.; Katt, B.</small></li><li class="pub-item"><small>2022</small><a href="https://doi.org/10.1016/j.cose.2022.102892" target="_blank" rel="noopener">Use of cyber attack and defense agents in cyber ranges: A case study.</a><span><em>Computers &amp; Security.</em></span><small>Yamin, M. M.; Katt, B.</small></li><li class="pub-item"><small>2021</small><a href="https://doi.org/10.1016/j.jisa.2020.102722" target="_blank" rel="noopener">Weaponized AI for cyber attacks.</a><span><em>Journal of Information Security and Applications</em>, 57, 102722.</span><small>Yamin, M. M.; Ullah, M.; Ullah, H.; Katt, B.</small></li><li class="pub-item"><small>2021</small><a href="https://doi.org/10.1016/j.cose.2021.102450" target="_blank" rel="noopener">Serious games as a tool to model attack and defense scenarios for cyber-security exercises.</a><span><em>Computers &amp; Security</em>, 110, 102450.</span><small>Yamin, M. M.; Katt, B.; Nowostawski, M.</small></li><li class="pub-item"><small>2020</small><a href="https://doi.org/10.1016/j.cose.2019.101636" target="_blank" rel="noopener">Cyber ranges and security testbeds: Scenarios, functions, tools and architecture.</a><span><em>Computers &amp; Security</em>, 88, 101636.</span><small>Yamin, M. M.; Katt, B.; Gkioulos, V.</small></li></ul></article></div>
+        </section>
+
+        <!-- LECTURES -->
+        <section class="section" id="lectures">
+<h2>Lectures and Presentations</h2>
+<p class="nva-link-banner"><span><strong>Upcoming:</strong> <a href="https://blackhatmea.com/speaker/muhammad-mudassar-yamin" target="_blank" rel="noopener">🇸🇦 Black Hat MEA, Riyadh, 31 May – 2 June 2027</a>. “Still Something to Teach: Undergrad Ethical Hacking Tasks That Publicly Available AI Still Struggles With”.</span></p>
+<div class="fortune"><b>30</b><span>talks and presentations from 2016 to 2026, from hacker conferences to academic venues</span></div>
+<h3>Where I have presented</h3>
+<div class="honours"><article class="honour venue"><h3><span class="flag">🇺🇸</span> DEF CON</h3><ul><li><small>2025</small>What Europeans are doing right about cybersecurity? Lessons from ENISA and the US National Cybersecurity Strategy<span><a href="https://github.com/muhammadmudassaryamin/CV/blob/main/lectures/Defcon%2033.pdf" target="_blank" rel="noopener">Slides</a></span></li><li><small>2024</small>Combining Uncensored and Censored LLMs for Ransomware Generation<span><a href="https://github.com/muhammadmudassaryamin/CV/blob/main/lectures/defcon32.pdf" target="_blank" rel="noopener">Slides</a> · <a href="https://hdl.handle.net/11250/3736700" target="_blank" rel="noopener">Paper</a></span></li></ul></article><article class="honour venue"><h3><span class="flag">🇷🇴</span> DefCamp</h3><ul><li><small>2023</small>Weaponized AI for cyber attacks<span><a href="https://def.camp/wp-content/uploads/dc2023/Muhammad%20Mudassar%20Yamin.pdf" target="_blank" rel="noopener">Slides</a> · <a href="https://doi.org/10.1016/j.jisa.2020.102722" target="_blank" rel="noopener">Paper</a></span></li><li><small>2019</small>Detecting Windows Based Exploit Chains by Means of Event Correlation and Process Monitoring<span><a href="https://github.com/muhammadmudassaryamin/CV/blob/main/lectures/Mudassar-Defcamp-2019.pdf" target="_blank" rel="noopener">Slides</a> · <a href="https://doi.org/10.1007/978-3-030-12385-7_73" target="_blank" rel="noopener">Paper</a></span></li><li><small>2018</small>Implementation of information security techniques on modern Android based Kiosk ATM/remittance machines<span><a href="https://github.com/muhammadmudassaryamin/CV/blob/main/lectures/Mudassar-Defcamp-2018.pdf" target="_blank" rel="noopener">Slides</a></span></li></ul></article><article class="honour venue"><h3><span class="flag">🇵🇰</span> iCoMET</h3><ul><li><small>2026</small>From Publications to Production: ScienceOps in a Cyber Range<span><a href="https://icomet.iba-suk.edu.pk/index.html" target="_blank" rel="noopener">Page</a></span></li><li><small>2023</small>Towards a Digital Twin for Lifelong Learning<span><a href="https://hdl.handle.net/11250/4870162" target="_blank" rel="noopener">Paper</a></span></li></ul></article><article class="honour venue"><h3><span class="flag">🇵🇰</span> PCC, Pakistan</h3><ul><li><small>2026</small>Offensive Cyber Security Operations with AI<span><a href="https://github.com/muhammadmudassaryamin/CV/blob/main/lectures/PCC-2026%20Day%202%20Mudassar.pdf" target="_blank" rel="noopener">Slides</a></span></li><li><small>2026</small>Beyond Human Hackers: Playing the Orchestra, Not the Instrument<span><a href="https://github.com/muhammadmudassaryamin/CV/blob/main/lectures/PCC-2026%20Day%201%20Mudassar.pdf" target="_blank" rel="noopener">Slides</a></span></li><li><small>2025</small>Defensive Cyber Ops<span><a href="https://pakistancybersecuritychallenge.nccs.pk/symposium_CS.html" target="_blank" rel="noopener">Event page</a></span></li><li><small>2025</small>Workshop: Pen-Testing and White-Hat Hacking<span><a href="https://pakistancybersecuritychallenge.nccs.pk/symposium_CS.html" target="_blank" rel="noopener">Event page</a></span></li></ul></article><article class="honour venue"><h3><span class="flag">🇵🇰</span> ICACS, University of Lahore</h3><ul><li><small>2026</small>How hackers exploit IT infrastructure and devices<span><a href="https://spectacle.uol.edu.pk/dr-mudassar-yamin-at-icacs26-shows-how-hackers-exploit-it-infrastructure-and-devices-challenging-traditional-cybersecurity/" target="_blank" rel="noopener">Page</a></span></li></ul></article><article class="honour venue"><h3><span class="flag">🇸🇬</span> INTERPOL Thinkathon</h3><ul><li><small>2018</small>Smart city policing concept<span><a href="https://github.com/muhammadmudassaryamin/CV/blob/main/lectures/Mudassar-slides.pdf" target="_blank" rel="noopener">Slides</a></span></li></ul></article><article class="honour venue"><h3><span class="flag">🇬🇷</span> IEEE CSR, CRIRM workshop</h3><ul><li><small>2025</small>Modelling attack and defense scenarios on federated cyber ranges<span><a href="https://www.ieee-csr.org/archive/2025/crirm/index.html" target="_blank" rel="noopener">Programme</a></span></li></ul></article><article class="honour venue"><h3><span class="flag">🇵🇱</span> SecAssure at ESORICS</h3><ul><li><small>2024</small>AI-Assisted Assurance Profile Creation for System Security Assurance<span><a href="https://github.com/muhammadmudassaryamin/CV/blob/main/lectures/SecAssure2024.pdf" target="_blank" rel="noopener">Slides</a></span></li></ul></article><article class="honour venue"><h3><span class="flag">🇬🇧</span> BMVC workshop</h3><ul><li><small>2023</small>Self-supervised animal detection in constrained environment (co-author)<span><a href="https://hdl.handle.net/11250/5243145" target="_blank" rel="noopener">Paper</a></span></li></ul></article><article class="honour venue"><h3><span class="flag">🇹🇭</span> IEEE SITIS</h3><ul><li><small>2023</small>Intelligent Contextualized Network Traffic Generator in a Cyber Range<span><a href="https://hdl.handle.net/11250/3688322" target="_blank" rel="noopener">Paper</a></span></li></ul></article><article class="honour venue"><h3><span class="flag">🇵🇰</span> FIT</h3><ul><li><small>2023</small>Beyond Theory: Investigating the Practical Feasibility of Confidential Computing<span><a href="https://hdl.handle.net/11250/4569444" target="_blank" rel="noopener">Paper</a></span></li></ul></article><article class="honour venue"><h3><span class="flag">🇬🇧</span> ARES</h3><ul><li><small>2019</small>Cyber Security Skill Set Analysis for Common Curricula Development<span><a href="https://hdl.handle.net/11250/4418693" target="_blank" rel="noopener">Paper</a></span></li></ul></article><article class="honour venue"><h3><span class="flag">🇳🇴</span> NordSec</h3><ul><li><small>2018</small>Modelling and Analyzing Attack-Defense Scenarios for Cyber-Ranges<span><a href="https://hdl.handle.net/11250/5204313" target="_blank" rel="noopener">Paper</a></span></li></ul></article><article class="honour venue"><h3><span class="flag">🇵🇰</span> ICICT</h3><ul><li><small>2017</small>Implementation of information security techniques on modern android based Kiosk ATM/remittance machines<span><a href="https://hdl.handle.net/11250/4562482" target="_blank" rel="noopener">Paper</a></span></li></ul></article><article class="honour venue"><h3><span class="flag">🇳🇴</span> NTNU and Norwegian Cyber Range</h3><ul><li><small>2023</small>Norwegian Cyber Range: building world class cyber security training facilities<span><a href="https://github.com/muhammadmudassaryamin/CV/blob/main/lectures/NCR-MY.pdf" target="_blank" rel="noopener">Slides</a></span></li><li><small>2022</small>Modelling and Analyzing Attack-Defense Scenarios for Cyber-Ranges<span><a href="https://github.com/muhammadmudassaryamin/CV/blob/main/lectures/Thesis%20Defense.pdf" target="_blank" rel="noopener">Slides</a> · <a href="https://ntnuopen.ntnu.no/ntnu-xmlui/handle/11250/2994131" target="_blank" rel="noopener">Paper</a></span></li></ul></article><article class="honour venue"><h3><span class="flag">🇪🇪</span> Interdisciplinary Cyber Research</h3><ul><li><small>2019</small>Modeling Attack and Defense Scenarios for Cyber Security Exercises<span><a href="https://hdl.handle.net/11250/3300284" target="_blank" rel="noopener">Paper</a></span></li></ul></article><article class="honour venue"><h3><span class="flag">🇲🇾</span> Cryptography, Security and Privacy</h3><ul><li><small>2019</small>Mobile device management (MDM) technologies, issues and challenges<span><a href="https://hdl.handle.net/11250/4055995" target="_blank" rel="noopener">Paper</a></span></li></ul></article><article class="honour venue"><h3><span class="flag">🇵🇰</span> University of Arid Agriculture</h3><ul><li><small>2016</small>Ethical Hacking and Penetration Testing Tools and Techniques<span></span></li></ul></article><article class="honour venue"><h3><span class="flag">🌐</span> Other academic venues</h3><ul><li><small>2022</small>ADAPT: Automated Defence Training Platform in a Cyber Range<span><a href="https://hdl.handle.net/11250/5267488" target="_blank" rel="noopener">Paper</a></span></li><li><small>2021</small>Attention-based LSTM network for action recognition in sports (co-author)<span><a href="https://hdl.handle.net/11250/4903175" target="_blank" rel="noopener">Paper</a></span></li><li><small>2019</small>SIEMs in crisis management: detection, escalation and presentation<span><a href="https://hdl.handle.net/11250/4485107" target="_blank" rel="noopener">Paper</a></span></li><li><small>2018</small>Make it and break it: an IoT smart home testbed case study<span><a href="https://hdl.handle.net/11250/5259486" target="_blank" rel="noopener">Paper</a> · <a href="https://doi.org/10.1145/3284557.3284743" target="_blank" rel="noopener">DOI</a></span></li></ul></article></div>
+</section>
+
+        <!-- AWARDS -->
+        <section class="section" id="awards">
+<h2>Awards &amp; Recognition</h2>
+<div class="honours">
+<article class="honour"><span>2018</span><h3><a href="https://www.politiforum.no/cyberkriminalitet-interpol-jens-petter-sandvik/norsk-forskning-pa-framtidens-politi-til-topps-i-interpol/148614" target="_blank" rel="noopener">INTERPOL Innovation Medal</a></h3><p>Won the future smart city policing thinkathon.</p></article>
+<article class="honour"><span>2018</span><h3><a href="https://hackerone.com/mmyamin/thanks" target="_blank" rel="noopener">US Department of Defense</a></h3><p>Security researcher acknowledgment for vulnerabilities in public-facing systems.</p></article>
+<article class="honour"><span>2025</span><h3>French Military Academy</h3><p>Letter of appreciation for supervising French military cadets’ research.</p></article>
+<article class="honour"><span>Government</span><h3>Pakistan Counter Terrorism Department</h3><p>Letter of appreciation for contributions to cybersecurity.</p></article>
+</div>
+<div class="fortune"><b>50+</b><span>Fortune 500 companies have recognised my cybersecurity contributions</span></div>
+<h3>Security acknowledgments</h3>
+<ul class="wall"><li>Microsoft<small>2016–17</small></li><li>Intel<small>2016</small></li><li>AT&amp;T<small>2016</small></li><li>Dell<small>2016, 2018</small></li><li>Huawei<small>2017</small></li><li><a href="https://psirt.bosch.com/hall-of-fame/" target="_blank" rel="noopener">Bosch</a><small>2017</small></li><li>eBay<small>2016</small></li><li>Trend Micro<small>2016</small></li><li>ESET<small>2016</small></li><li><a href="https://www.eccouncil.org/bug-bounty/hall-of-fame/" target="_blank" rel="noopener">EC-Council</a><small>2017–18</small></li><li>Linksys<small>2016</small></li><li>Ubisoft<small>2016</small></li><li>Tripwire<small>2017</small></li><li>AlienVault<small>2017</small></li><li>Adaware<small>2017</small></li><li>ESEA<small>2016</small></li><li><a href="https://hackerone.com/mmyamin/thanks" target="_blank" rel="noopener">Automattic</a><small>2016</small></li><li><a href="https://hackerone.com/mmyamin/thanks" target="_blank" rel="noopener">Gratipay</a><small>2016</small></li><li>FlexLists<small>2016</small></li></ul>
+<details class="more"><summary>Academic honours and client letters</summary>
+<ul class="list-disc">
+<li><strong>Academic Excellence Award</strong> – Barani Institute of Information Technology <span class="course-meta">Nov 2025</span></li>
+<li><strong>Outstanding Reviewer Award</strong> – EUVIP 2025 <span class="course-meta">Oct 2025</span></li>
+<li><strong>Letter of Recommendation, VPS Norway</strong> – identifying critical web application vulnerabilities <span class="course-meta">May 2019</span></li>
+<li><strong>NIB Bank plaque</strong> – security services <span class="course-meta">May 2017</span></li>
+<li><strong>Letter of Appreciation, Federal Board of Intermediate and Secondary Education</strong> – identifying severe website vulnerabilities <span class="course-meta">Oct 2015</span></li>
+<li><strong>Letter of Appreciation, weRplay</strong> – identifying severe website vulnerabilities <span class="course-meta">Sep 2015</span></li>
+</ul></details>
+<details class="more"><summary>National team leadership and talks</summary>
+<ul class="list-disc">
+<li><strong>European Cyber Security Challenge</strong> – selected and trained the Norwegian national team; team official <span class="course-meta">2019–2021</span></li>
+<li><strong>Atlantic Council Cyber 9/12 Strategy Challenge</strong> – led the joint civil-military team from Norway <span class="course-meta">Apr 2019</span></li>
+<li><strong>Guest speaker, University of Arid Agriculture Rawalpindi</strong> – ethical hacking and penetration testing <span class="course-meta">Jul 2016</span></li>
+</ul></details>
+<details class="more"><summary>Competitions and student awards</summary>
+<ul class="list-disc">
+<li><strong>First runner-up, NASA International Space Apps Challenge</strong> – Islamabad <span class="course-meta">Apr 2016</span></li>
+<li><strong>Winner, mobile app development, NASCON 2015</strong> <span class="course-meta">May 2015</span></li>
+<li><strong>Runner-up and global nomination, NASA Space Apps Challenge</strong> <span class="course-meta">Apr 2015</span></li>
+<li><strong>Certificate of Achievement, PMAS Arid Agriculture University</strong> – ICT contribution <span class="course-meta">Apr 2015</span></li>
+<li><strong>Runner-up, IEEE mobile app development</strong> <span class="course-meta">Oct 2014</span></li>
+<li><strong>NASA “Galactic Problem Solver” certificate</strong> <span class="course-meta">Jun 2014</span></li>
+<li><strong>Monetary Appreciation Award</strong> – Barani Institute <span class="course-meta">Apr 2014</span></li>
+<li><strong>Runner-up and global nomination, NASA Space Apps Challenge</strong> <span class="course-meta">Apr 2014</span></li>
+<li><strong>Winner, mobile app development, NASCON 14</strong> <span class="course-meta">Apr 2014</span></li>
+<li><strong>Runner-up, CS Quiz, NASCON 14</strong> <span class="course-meta">Apr 2014</span></li>
+<li><strong>Runner-up, Excite Cup</strong> – Muhammad Ali Jinnah University <span class="course-meta">Dec 2013</span></li>
+</ul></details>
+</section>
+
+        <!-- LANGUAGES -->
+        <section class="section" id="languages">
+<h2>Languages</h2>
+<div class="honours"><article class="honour"><h3>English</h3><ul class="chips"><li>Fluent</li></ul></article><article class="honour"><h3>Urdu / Punjabi</h3><ul class="chips"><li>Native</li></ul></article></div>
+</section>
+
+        <!-- NEWS -->
+        <section class="section" id="news">
+<h2>News and interviews</h2>
+<div class="news-grid"><article class="news-card"><div class="news-date">2026 · University of Lahore Spectacle</div><div class="news-title"><a href="https://spectacle.uol.edu.pk/dr-mudassar-yamin-at-icacs26-shows-how-hackers-exploit-it-infrastructure-and-devices-challenging-traditional-cybersecurity/" target="_blank" rel="noopener">Dr. Mudassar Yamin at ICACS26 shows how hackers exploit IT infrastructure and devices</a></div></article><article class="news-card"><div class="news-date">October 2026 · Schloss Dagstuhl</div><div class="news-title"><a href="https://www.dagstuhl.de/seminars/seminar-calendar/seminar-details/26422" target="_blank" rel="noopener">Dagstuhl Seminar 26422: cyber security experimentation beyond exercises and cyber ranges (participant)</a></div></article><article class="news-card"><div class="news-date">2024 · Digi.no</div><div class="news-title"><a href="https://www.digi.no/artikler/debatt-hacking-kan-bli-avgjorende-for-nasjonal-sikkerhet/553227" target="_blank" rel="noopener">Opinion: hacking can become crucial to national security</a></div></article><article class="news-card"><div class="news-date">November 2024 · Gemini</div><div class="news-title"><a href="https://gemini.no/2024/11/hacking-kan-bli-avgjorende-for-nasjonal-sikkerhet/" target="_blank" rel="noopener">Hacking could become crucial to national security</a></div></article><article class="news-card"><div class="news-date">2024 · YouTube</div><div class="news-title"><a href="https://www.youtube.com/watch?v=Dda9DEp6Lvs" target="_blank" rel="noopener">Video interview: Team Norway at the European Cybersecurity Challenge 2024</a></div></article></div><details class="more"><summary>Earlier coverage · 6</summary><div class="news-grid"><article class="news-card"><div class="news-date">September 2024 · DN</div><div class="news-title"><a href="https://www.dn.no/innlegg/ki/falske-nyheter/desinformasjon/kunstig-intelligens-jakter-pa-desinformasjon/2-1-1704801" target="_blank" rel="noopener">Artificial intelligence hunts down disinformation</a></div></article><article class="news-card"><div class="news-date">October 2023 · Digi.no</div><div class="news-title"><a href="https://www.digi.no/artikler/den-ma-tidlig-krokes-som-god-datasnok-skal-bli/537490" target="_blank" rel="noopener">To become a hacker you should start at an early age</a></div></article><article class="news-card"><div class="news-date">September 2023 · Norwegian SciTech News</div><div class="news-title"><a href="https://norwegianscitechnews.com/2023/09/practice-makes-the-hacker/" target="_blank" rel="noopener">Practice makes the hacker</a></div></article><article class="news-card"><div class="news-date">March 2023 · Gemini</div><div class="news-title"><a href="https://gemini.no/2023/03/nar-huset-ditt-sladrer-pa-deg/" target="_blank" rel="noopener">When your house gossips about you</a></div></article><article class="news-card"><div class="news-date">2018 · DefCamp</div><div class="news-title"><a href="https://def.camp/muhammad-mudassar-yamin-defcamp-2018/" target="_blank" rel="noopener">Interview: most ATM attacks still use physical vectors</a></div></article><article class="news-card"><div class="news-date">October 2018 · Politiforum</div><div class="news-title"><a href="https://www.politiforum.no/cyberkriminalitet-interpol-jens-petter-sandvik/norsk-forskning-pa-framtidens-politi-til-topps-i-interpol/148614" target="_blank" rel="noopener">Norwegian research on the police of the future reaches the top of Interpol</a></div></article></div></details>
+</section>
+
+        <!-- HOBBIES -->
+        <section class="section" id="hobbies">
+            <h2>Hobbies and Travel</h2>
+            <div id="instagram-feed" class="text-center" aria-label="Instagram Feed">
+                <script src="https://static.elfsight.com/platform/platform.js" async data-lazy></script>
+                <div class="elfsight-app-3092489e-d6bc-4677-8d08-dc3845bd6433" data-elfsight-app-lazy></div>
+            </div>
+        </section>
+
+    </div><!-- /content -->
+
+    <script>
+        /* ── Tab switcher ── */
+        function showTab(name, btn) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('tab-' + name).classList.add('active');
+            btn.classList.add('active');
+            
         }
 
         /* ── Sidebar ── */
@@ -693,10 +568,10 @@ box.setAttribute('aria-label','Search publications');
 const count=make('span',{className:'course-meta'});count.setAttribute('aria-live','polite');
 box.oninput=()=>{
   const q=box.value.trim().toLowerCase();let n=0;
-  groups.forEach(g=>{let any=false;$$('.pub-item',g).forEach(p=>{const hit=p.textContent.toLowerCase().includes(q);p.hidden=!hit;if(hit){any=true;n++}});g.hidden=!any});
+  groups.forEach(g=>{let any=false;$$('.pub-item',g).forEach(p=>{const hit=p.textContent.toLowerCase().includes(q);p.hidden=!hit;if(hit){any=true;n++}});g.hidden=!any;if(q&&any)g.open=true});
   count.textContent=q?(n?`${n} found`:'No matches. Try a shorter word.'):'';
 };
-tools.append(box,count);groups[0]?.before(tools);
+tools.append(box,count);groups[0]?.parentElement.before(tools);
 
 /* copy email */
 const mail=$('header a[href^="mailto:"]');
